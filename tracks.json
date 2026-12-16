@@ -312,6 +312,60 @@
    ],
    "note": "Octatonic fracture hook (C-C-F#), minor-third stacking build, two lifts into a tapped last stand.",
    "file": "audio/r2/18-void-lord-frantic.mp3"
+  },
+  {
+   "n": 19,
+   "variant": "normal",
+   "seconds": 51.3,
+   "peak_dbfs": -8.7,
+   "rms_dbfs": -17.3,
+   "frantic_frames": [
+    0,
+    3139
+   ],
+   "file": "audio/suno/19-blood-hydra-suno-pilot-normal.mp3",
+   "name": "Blood Hydra — Suno pilot",
+   "track_id": 16,
+   "sfx_calls": 0,
+   "note": "Suno pilot (quintra #1434): the melody comes from two Suno takes' own MIDI, a hook from one and an A-pedal tapping climax from the other, arranged into Bloodmoon's A harmonic minor with the omen cell. Compare with Blood Hydra above.",
+   "pilot": {
+    "issue": "struktured-labs/quintra#1434",
+    "branch": "suno-hydra-pilot",
+    "commit": "eb115ecb8",
+    "rom_sha256": "5b34095fc2050fdedc7f6ed253808df8777f9489a961c6ea82482a4aac42237f",
+    "renderer": "scripts/render_suno_pilot.py (render_boss_page.py capture, every sfx/voice entry returned at once)",
+    "sfx_suppressed": {
+     "normal": 202,
+     "frantic": 149
+    }
+   }
+  },
+  {
+   "n": 20,
+   "variant": "frantic",
+   "seconds": 42.7,
+   "peak_dbfs": -8.7,
+   "rms_dbfs": -16.6,
+   "frantic_frames": [
+    2561,
+    2625
+   ],
+   "file": "audio/suno/20-blood-hydra-suno-pilot-frantic.mp3",
+   "name": "Blood Hydra — Suno pilot",
+   "track_id": 16,
+   "sfx_calls": 0,
+   "note": "Suno pilot (quintra #1434): the melody comes from two Suno takes' own MIDI, a hook from one and an A-pedal tapping climax from the other, arranged into Bloodmoon's A harmonic minor with the omen cell. Compare with Blood Hydra above.",
+   "pilot": {
+    "issue": "struktured-labs/quintra#1434",
+    "branch": "suno-hydra-pilot",
+    "commit": "eb115ecb8",
+    "rom_sha256": "5b34095fc2050fdedc7f6ed253808df8777f9489a961c6ea82482a4aac42237f",
+    "renderer": "scripts/render_suno_pilot.py (render_boss_page.py capture, every sfx/voice entry returned at once)",
+    "sfx_suppressed": {
+     "normal": 202,
+     "frantic": 149
+    }
+   }
   }
  ]
 }
