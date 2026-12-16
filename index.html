@@ -26,13 +26,17 @@
   li .trk .num { color: #8d93a8; width: 28px; font-variant-numeric: tabular-nums; }
   li .trk .dur { margin-left: auto; color: #8d93a8; font-size: 15px; }
   li.active .trk { background: #23305a; border-color: #3a6df0; }
+  .round { font-size: 15px; padding: 3px 9px; border-radius: 9px; background: #23305a; color: #a9c1ff; vertical-align: middle; }
+  .intro, .note { color: #aab; font-size: 14px; line-height: 1.4; }
+  .note { display: block; margin: 2px 0 0 0; font-size: 13px; }
   .tag { font-size: 12px; padding: 2px 7px; border-radius: 8px; background: #3a2a2a; color: #ffb4a0; }
   footer { color: #6f7488; font-size: 12px; text-align: center; margin: 18px 0 8px; }
 </style>
 </head>
 <body>
 <main>
-  <h1>Quintra &middot; Colossus Boss Themes</h1>
+  <h1>Quintra &middot; Colossus Boss Themes <span class="round">Round 2</span></h1>
+  <p class="intro">Nine themes reworked for round 2: a new hook in each opening bar, then a build through two key lifts into the peak, which loops. The LOW HP takes play the frantic variant, heard in game at two hearts or less. Every take is music only, with no sound effects.</p>
   <div class="player">
     <div class="now" id="now">Pick a track</div>
     <div class="sub" id="sub">&nbsp;</div>
@@ -44,7 +48,7 @@
     <audio id="audio" controls preload="none"></audio>
   </div>
   <ol id="list"></ol>
-  <footer>Rendered from the Quintra ROM's own sound driver (main 565b1ac03). Each track is one full form loop.</footer>
+  <footer id="foot">Rendered from the Quintra ROM's own sound driver. Each track is one full form loop.</footer>
 </main>
 <script>
 (function () {
@@ -69,8 +73,15 @@
       b.innerHTML = '<span class="num">' + (i + 1) + '</span><span>' + t.name + '</span>' +
         (t.variant === 'frantic' ? '<span class="tag">LOW HP</span>' : '') +
         '<span class="dur">' + fmt(t.seconds) + '</span>';
+
       b.onclick = function () { if (cur === i && !audio.paused) { audio.pause(); } else if (cur === i) { audio.play(); } else { load(i, true); } };
       li.appendChild(b);
+      if (t.variant !== 'frantic' && t.note) {
+        var note = document.createElement('span');
+        note.className = 'note';
+        note.textContent = t.note;
+        li.appendChild(note);
+      }
       list.appendChild(li);
     });
   }
@@ -82,7 +93,7 @@
     var t = tracks[cur];
     audio.src = t.file;
     now.textContent = label(t);
-    sub.textContent = 'Track ' + (cur + 1) + ' of ' + tracks.length + ' \u00b7 song id ' + t.track_id + ' \u00b7 ' + fmt(t.seconds);
+    sub.textContent = 'Track ' + (cur + 1) + ' of ' + tracks.length + ' \u00b7 ' + fmt(t.seconds) + (t.note ? ' \u00b7 ' + t.note : '');
     highlight();
     if (autoplay) { var p = audio.play(); if (p && p.catch) p.catch(function () {}); }
   }
@@ -95,6 +106,10 @@
 
   fetch('tracks.json').then(function (r) { return r.json(); }).then(function (j) {
     tracks = j.records; render();
+    if (j.round) document.getElementById('foot').textContent =
+      'Round ' + j.round + ': rendered from the Quintra ROM\'s own sound driver (branch ' + j.branch + ', ' + j.commit +
+      ') on a music-only build, with every sound-effect entry point watched: ' + j.sfx_calls_total +
+      ' SFX calls. Each track is one full form loop.';
   });
 })();
 </script>
