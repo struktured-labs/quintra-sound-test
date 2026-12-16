@@ -27,6 +27,182 @@
  "records": [
   {
    "n": 1,
+   "name": "Crystal Caverns (stage) · drums BEFORE",
+   "variant": "normal",
+   "file": "audio/drums/01-crystal-caverns-stage-normal-before.mp3",
+   "sfx_calls": 0,
+   "note": "Stage theme: punch kick and crisp snare on the backbeat, quarter then eighth hats, a roll every fourth bar. Exploration drums play at 5/8 volume.",
+   "seconds": 76.9,
+   "peak_dbfs": -12.0,
+   "rms_dbfs": -26.4
+  },
+  {
+   "n": 2,
+   "name": "Crystal Caverns (stage) · drums AFTER",
+   "variant": "normal",
+   "file": "audio/drums/02-crystal-caverns-stage-normal-after.mp3",
+   "sfx_calls": 0,
+   "note": "",
+   "seconds": 76.9,
+   "peak_dbfs": -12.3,
+   "rms_dbfs": -26.0
+  },
+  {
+   "n": 3,
+   "name": "Toxic Mire (stage) · drums BEFORE",
+   "variant": "normal",
+   "file": "audio/drums/03-toxic-mire-stage-normal-before.mp3",
+   "sfx_calls": 0,
+   "note": "Stage theme: deep kick with a pushed beat, dark snare, rolls into each fourth bar.",
+   "seconds": 76.9,
+   "peak_dbfs": -11.5,
+   "rms_dbfs": -24.2
+  },
+  {
+   "n": 4,
+   "name": "Toxic Mire (stage) · drums AFTER",
+   "variant": "normal",
+   "file": "audio/drums/04-toxic-mire-stage-normal-after.mp3",
+   "sfx_calls": 0,
+   "note": "",
+   "seconds": 76.9,
+   "peak_dbfs": -11.0,
+   "rms_dbfs": -23.9
+  },
+  {
+   "n": 5,
+   "name": "Crystal Colossus · drums BEFORE",
+   "variant": "normal",
+   "file": "audio/drums/05-crystal-colossus-normal-before.mp3",
+   "sfx_calls": 0,
+   "note": "Boss: before, kick and snare hit every eighth with one noise sound. After: falling kicks, body-and-crack snare, eighth hats, an open hat, tom fills, crashes at each act.",
+   "seconds": 51.3,
+   "peak_dbfs": -8.7,
+   "rms_dbfs": -19.8
+  },
+  {
+   "n": 6,
+   "name": "Crystal Colossus · drums AFTER",
+   "variant": "normal",
+   "file": "audio/drums/06-crystal-colossus-normal-after.mp3",
+   "sfx_calls": 0,
+   "note": "",
+   "seconds": 51.3,
+   "peak_dbfs": -7.5,
+   "rms_dbfs": -19.8
+  },
+  {
+   "n": 7,
+   "name": "Blood Hydra · drums BEFORE",
+   "variant": "normal",
+   "file": "audio/drums/07-blood-hydra-normal-before.mp3",
+   "sfx_calls": 0,
+   "note": "Boss: boom kick, driving kick pattern under the tapping climax, tom fills.",
+   "seconds": 51.3,
+   "peak_dbfs": -8.5,
+   "rms_dbfs": -15.6
+  },
+  {
+   "n": 8,
+   "name": "Blood Hydra · drums AFTER",
+   "variant": "normal",
+   "file": "audio/drums/08-blood-hydra-normal-after.mp3",
+   "sfx_calls": 0,
+   "note": "",
+   "seconds": 51.3,
+   "peak_dbfs": -7.3,
+   "rms_dbfs": -15.2
+  },
+  {
+   "n": 9,
+   "name": "Blood Hydra · drums BEFORE",
+   "variant": "frantic",
+   "file": "audio/drums/09-blood-hydra-frantic-before.mp3",
+   "sfx_calls": 0,
+   "note": "",
+   "seconds": 42.7,
+   "peak_dbfs": -8.2,
+   "rms_dbfs": -14.8
+  },
+  {
+   "n": 10,
+   "name": "Blood Hydra · drums AFTER",
+   "variant": "frantic",
+   "file": "audio/drums/10-blood-hydra-frantic-after.mp3",
+   "sfx_calls": 0,
+   "note": "",
+   "seconds": 42.7,
+   "peak_dbfs": -7.0,
+   "rms_dbfs": -14.4
+  },
+  {
+   "n": 11,
+   "name": "Void Lord · drums BEFORE",
+   "variant": "normal",
+   "file": "audio/drums/11-void-lord-normal-before.mp3",
+   "sfx_calls": 0,
+   "note": "Boss: before, one low wash on every row. After: deep kick, dark snare with a doubled backbeat, toms and rolls.",
+   "seconds": 51.3,
+   "peak_dbfs": -8.3,
+   "rms_dbfs": -18.3
+  },
+  {
+   "n": 12,
+   "name": "Void Lord · drums AFTER",
+   "variant": "normal",
+   "file": "audio/drums/12-void-lord-normal-after.mp3",
+   "sfx_calls": 0,
+   "note": "",
+   "seconds": 51.3,
+   "peak_dbfs": -7.2,
+   "rms_dbfs": -18.6
+  },
+  {
+   "n": 13,
+   "name": "Blood Hydra — Suno pilot · drums BEFORE",
+   "variant": "normal",
+   "file": "audio/drums/13-blood-hydra-suno-pilot-normal-before.mp3",
+   "sfx_calls": 0,
+   "note": "The Suno pilot's score (#1434) on the music-only ROM, round-2 engine, old drums vs the new kit. Only the drums differ.",
+   "seconds": 51.3,
+   "peak_dbfs": -8.9,
+   "rms_dbfs": -16.2
+  },
+  {
+   "n": 14,
+   "name": "Blood Hydra — Suno pilot · drums AFTER",
+   "variant": "normal",
+   "file": "audio/drums/14-blood-hydra-suno-pilot-normal-after.mp3",
+   "sfx_calls": 0,
+   "note": "",
+   "seconds": 51.3,
+   "peak_dbfs": -7.7,
+   "rms_dbfs": -15.1
+  },
+  {
+   "n": 15,
+   "name": "Blood Hydra — Suno pilot · drums BEFORE",
+   "variant": "frantic",
+   "file": "audio/drums/15-blood-hydra-suno-pilot-frantic-before.mp3",
+   "sfx_calls": 0,
+   "note": "",
+   "seconds": 42.7,
+   "peak_dbfs": -9.3,
+   "rms_dbfs": -15.7
+  },
+  {
+   "n": 16,
+   "name": "Blood Hydra — Suno pilot · drums AFTER",
+   "variant": "frantic",
+   "file": "audio/drums/16-blood-hydra-suno-pilot-frantic-after.mp3",
+   "sfx_calls": 0,
+   "note": "",
+   "seconds": 42.7,
+   "peak_dbfs": -8.0,
+   "rms_dbfs": -15.2
+  },
+  {
+   "n": 17,
    "name": "Crystal Colossus",
    "variant": "normal",
    "track_id": 9,
@@ -42,7 +218,7 @@
    "file": "audio/r2/01-crystal-colossus-normal.mp3"
   },
   {
-   "n": 2,
+   "n": 18,
    "name": "Crystal Colossus",
    "variant": "frantic",
    "track_id": 9,
@@ -58,7 +234,7 @@
    "file": "audio/r2/02-crystal-colossus-frantic.mp3"
   },
   {
-   "n": 3,
+   "n": 19,
    "name": "Briar Crown",
    "variant": "normal",
    "track_id": 10,
@@ -74,7 +250,7 @@
    "file": "audio/r2/03-briar-crown-normal.mp3"
   },
   {
-   "n": 4,
+   "n": 20,
    "name": "Briar Crown",
    "variant": "frantic",
    "track_id": 10,
@@ -90,7 +266,7 @@
    "file": "audio/r2/04-briar-crown-frantic.mp3"
   },
   {
-   "n": 5,
+   "n": 21,
    "name": "Kilnback / Cinder Rex",
    "variant": "normal",
    "track_id": 11,
@@ -106,7 +282,7 @@
    "file": "audio/r2/05-kilnback-cinder-rex-normal.mp3"
   },
   {
-   "n": 6,
+   "n": 22,
    "name": "Kilnback / Cinder Rex",
    "variant": "frantic",
    "track_id": 11,
@@ -122,7 +298,7 @@
    "file": "audio/r2/06-kilnback-cinder-rex-frantic.mp3"
   },
   {
-   "n": 7,
+   "n": 23,
    "name": "Frost Wyrm",
    "variant": "normal",
    "track_id": 12,
@@ -138,7 +314,7 @@
    "file": "audio/r2/07-frost-wyrm-normal.mp3"
   },
   {
-   "n": 8,
+   "n": 24,
    "name": "Frost Wyrm",
    "variant": "frantic",
    "track_id": 12,
@@ -154,7 +330,7 @@
    "file": "audio/r2/08-frost-wyrm-frantic.mp3"
   },
   {
-   "n": 9,
+   "n": 25,
    "name": "Mire Sovereign",
    "variant": "normal",
    "track_id": 13,
@@ -170,7 +346,7 @@
    "file": "audio/r2/09-mire-sovereign-normal.mp3"
   },
   {
-   "n": 10,
+   "n": 26,
    "name": "Mire Sovereign",
    "variant": "frantic",
    "track_id": 13,
@@ -186,7 +362,7 @@
    "file": "audio/r2/10-mire-sovereign-frantic.mp3"
   },
   {
-   "n": 11,
+   "n": 27,
    "name": "Shadow Reaper",
    "variant": "normal",
    "track_id": 14,
@@ -202,7 +378,7 @@
    "file": "audio/r2/11-shadow-reaper-normal.mp3"
   },
   {
-   "n": 12,
+   "n": 28,
    "name": "Shadow Reaper",
    "variant": "frantic",
    "track_id": 14,
@@ -218,7 +394,7 @@
    "file": "audio/r2/12-shadow-reaper-frantic.mp3"
   },
   {
-   "n": 13,
+   "n": 29,
    "name": "Sun Golem",
    "variant": "normal",
    "track_id": 15,
@@ -234,7 +410,7 @@
    "file": "audio/r2/13-sun-golem-normal.mp3"
   },
   {
-   "n": 14,
+   "n": 30,
    "name": "Sun Golem",
    "variant": "frantic",
    "track_id": 15,
@@ -250,7 +426,7 @@
    "file": "audio/r2/14-sun-golem-frantic.mp3"
   },
   {
-   "n": 15,
+   "n": 31,
    "name": "Blood Hydra",
    "variant": "normal",
    "track_id": 16,
@@ -266,7 +442,7 @@
    "file": "audio/r2/15-blood-hydra-normal.mp3"
   },
   {
-   "n": 16,
+   "n": 32,
    "name": "Blood Hydra",
    "variant": "frantic",
    "track_id": 16,
@@ -282,7 +458,7 @@
    "file": "audio/r2/16-blood-hydra-frantic.mp3"
   },
   {
-   "n": 17,
+   "n": 33,
    "name": "Void Lord",
    "variant": "normal",
    "track_id": 17,
@@ -298,7 +474,7 @@
    "file": "audio/r2/17-void-lord-normal.mp3"
   },
   {
-   "n": 18,
+   "n": 34,
    "name": "Void Lord",
    "variant": "frantic",
    "track_id": 17,
@@ -314,7 +490,7 @@
    "file": "audio/r2/18-void-lord-frantic.mp3"
   },
   {
-   "n": 19,
+   "n": 35,
    "variant": "normal",
    "seconds": 51.3,
    "peak_dbfs": -8.7,
@@ -341,7 +517,7 @@
    }
   },
   {
-   "n": 20,
+   "n": 36,
    "variant": "frantic",
    "seconds": 42.7,
    "peak_dbfs": -8.7,
@@ -367,5 +543,13 @@
     }
    }
   }
- ]
+ ],
+ "drums": {
+  "issue": "struktured-labs/quintra#1456",
+  "branch": "lane6/1456-drums",
+  "commit": "163108f8e",
+  "before": "lane6/1430-boss-music-r2 @ da7f25cd7 (#1433)",
+  "renderer": "scripts/render_boss_music.py on the music-only ROM; --theme stage for stage themes",
+  "sfx_calls_total": 0
+ }
 }
