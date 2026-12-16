@@ -1,0 +1,266 @@
+{
+ "rom_sha256": "4df8e252824a74bb589518bbdc64da362ce1d6a4a9ee58a4fd9c21615e486a20",
+ "records": [
+  {
+   "n": 1,
+   "name": "Crystal Colossus",
+   "variant": "normal",
+   "track_id": 9,
+   "seconds": 51.3,
+   "peak_dbfs": -8.7,
+   "rms_dbfs": -21.6,
+   "longest_silence_s": 0.11,
+   "clip_frac": 0.0,
+   "frantic_frames": null,
+   "file": "audio/01-crystal-colossus-normal.mp3"
+  },
+  {
+   "n": 2,
+   "name": "Crystal Colossus",
+   "variant": "frantic",
+   "track_id": 9,
+   "seconds": 42.7,
+   "peak_dbfs": -8.5,
+   "rms_dbfs": -21.1,
+   "longest_silence_s": 0.02,
+   "clip_frac": 0.0,
+   "frantic_frames": [
+    2560,
+    2638
+   ],
+   "file": "audio/02-crystal-colossus-frantic.mp3"
+  },
+  {
+   "n": 3,
+   "name": "Briar Crown",
+   "variant": "normal",
+   "track_id": 10,
+   "seconds": 51.3,
+   "peak_dbfs": -8.5,
+   "rms_dbfs": -22.0,
+   "longest_silence_s": 0.03,
+   "clip_frac": 0.0,
+   "frantic_frames": null,
+   "file": "audio/03-briar-crown-normal.mp3"
+  },
+  {
+   "n": 4,
+   "name": "Briar Crown",
+   "variant": "frantic",
+   "track_id": 10,
+   "seconds": 42.7,
+   "peak_dbfs": -8.7,
+   "rms_dbfs": -21.6,
+   "longest_silence_s": 0.07,
+   "clip_frac": 0.0,
+   "frantic_frames": [
+    2560,
+    2648
+   ],
+   "file": "audio/04-briar-crown-frantic.mp3"
+  },
+  {
+   "n": 5,
+   "name": "Kilnback / Cinder Rex",
+   "variant": "normal",
+   "track_id": 11,
+   "seconds": 51.3,
+   "peak_dbfs": -8.5,
+   "rms_dbfs": -19.3,
+   "longest_silence_s": 0.09,
+   "clip_frac": 0.0,
+   "frantic_frames": null,
+   "file": "audio/05-kilnback-cinder-rex-normal.mp3"
+  },
+  {
+   "n": 6,
+   "name": "Kilnback / Cinder Rex",
+   "variant": "frantic",
+   "track_id": 11,
+   "seconds": 42.8,
+   "peak_dbfs": -8.7,
+   "rms_dbfs": -18.5,
+   "longest_silence_s": 0.01,
+   "clip_frac": 0.0,
+   "frantic_frames": [
+    2562,
+    2650
+   ],
+   "file": "audio/06-kilnback-cinder-rex-frantic.mp3"
+  },
+  {
+   "n": 7,
+   "name": "Frost Wyrm",
+   "variant": "normal",
+   "track_id": 12,
+   "seconds": 51.3,
+   "peak_dbfs": -9.3,
+   "rms_dbfs": -20.0,
+   "longest_silence_s": 0.04,
+   "clip_frac": 0.0,
+   "frantic_frames": null,
+   "file": "audio/07-frost-wyrm-normal.mp3"
+  },
+  {
+   "n": 8,
+   "name": "Frost Wyrm",
+   "variant": "frantic",
+   "track_id": 12,
+   "seconds": 42.8,
+   "peak_dbfs": -9.7,
+   "rms_dbfs": -19.2,
+   "longest_silence_s": 0.09,
+   "clip_frac": 0.0,
+   "frantic_frames": [
+    2562,
+    2653
+   ],
+   "file": "audio/08-frost-wyrm-frantic.mp3"
+  },
+  {
+   "n": 9,
+   "name": "Mire Sovereign",
+   "variant": "normal",
+   "track_id": 13,
+   "seconds": 51.3,
+   "peak_dbfs": -8.7,
+   "rms_dbfs": -21.3,
+   "longest_silence_s": 0.04,
+   "clip_frac": 0.0,
+   "frantic_frames": null,
+   "file": "audio/09-mire-sovereign-normal.mp3"
+  },
+  {
+   "n": 10,
+   "name": "Mire Sovereign",
+   "variant": "frantic",
+   "track_id": 13,
+   "seconds": 42.8,
+   "peak_dbfs": -8.5,
+   "rms_dbfs": -20.9,
+   "longest_silence_s": 0.06,
+   "clip_frac": 0.0,
+   "frantic_frames": [
+    2564,
+    2667
+   ],
+   "file": "audio/10-mire-sovereign-frantic.mp3"
+  },
+  {
+   "n": 11,
+   "name": "Shadow Reaper",
+   "variant": "normal",
+   "track_id": 14,
+   "seconds": 51.3,
+   "peak_dbfs": -8.5,
+   "rms_dbfs": -19.0,
+   "longest_silence_s": 0.0,
+   "clip_frac": 0.0,
+   "frantic_frames": null,
+   "file": "audio/11-shadow-reaper-normal.mp3"
+  },
+  {
+   "n": 12,
+   "name": "Shadow Reaper",
+   "variant": "frantic",
+   "track_id": 14,
+   "seconds": 42.8,
+   "peak_dbfs": -8.2,
+   "rms_dbfs": -18.1,
+   "longest_silence_s": 0.0,
+   "clip_frac": 0.0,
+   "frantic_frames": [
+    2561,
+    2668
+   ],
+   "file": "audio/12-shadow-reaper-frantic.mp3"
+  },
+  {
+   "n": 13,
+   "name": "Sun Golem",
+   "variant": "normal",
+   "track_id": 15,
+   "seconds": 51.3,
+   "peak_dbfs": -9.1,
+   "rms_dbfs": -22.2,
+   "longest_silence_s": 0.03,
+   "clip_frac": 0.0,
+   "frantic_frames": null,
+   "file": "audio/13-sun-golem-normal.mp3"
+  },
+  {
+   "n": 14,
+   "name": "Sun Golem",
+   "variant": "frantic",
+   "track_id": 15,
+   "seconds": 42.8,
+   "peak_dbfs": -9.7,
+   "rms_dbfs": -21.5,
+   "longest_silence_s": 0.02,
+   "clip_frac": 0.0,
+   "frantic_frames": [
+    2562,
+    2666
+   ],
+   "file": "audio/14-sun-golem-frantic.mp3"
+  },
+  {
+   "n": 15,
+   "name": "Blood Hydra",
+   "variant": "normal",
+   "track_id": 16,
+   "seconds": 51.3,
+   "peak_dbfs": -8.3,
+   "rms_dbfs": -17.2,
+   "longest_silence_s": 0.04,
+   "clip_frac": 0.0,
+   "frantic_frames": null,
+   "file": "audio/15-blood-hydra-normal.mp3"
+  },
+  {
+   "n": 16,
+   "name": "Blood Hydra",
+   "variant": "frantic",
+   "track_id": 16,
+   "seconds": 42.8,
+   "peak_dbfs": -8.2,
+   "rms_dbfs": -16.7,
+   "longest_silence_s": 0.09,
+   "clip_frac": 0.0,
+   "frantic_frames": [
+    2562,
+    2672
+   ],
+   "file": "audio/16-blood-hydra-frantic.mp3"
+  },
+  {
+   "n": 17,
+   "name": "Void Lord",
+   "variant": "normal",
+   "track_id": 17,
+   "seconds": 51.3,
+   "peak_dbfs": -8.0,
+   "rms_dbfs": -19.5,
+   "longest_silence_s": 0.06,
+   "clip_frac": 0.0,
+   "frantic_frames": null,
+   "file": "audio/17-void-lord-normal.mp3"
+  },
+  {
+   "n": 18,
+   "name": "Void Lord",
+   "variant": "frantic",
+   "track_id": 17,
+   "seconds": 42.8,
+   "peak_dbfs": -8.0,
+   "rms_dbfs": -19.2,
+   "longest_silence_s": 0.02,
+   "clip_frac": 0.0,
+   "frantic_frames": [
+    2561,
+    2688
+   ],
+   "file": "audio/18-void-lord-frantic.mp3"
+  }
+ ]
+}

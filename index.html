@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Quintra - Colossus Boss Themes</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body { margin: 0; background: #0e0f14; color: #eee; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 720px; margin: 0 auto; padding: 16px; }
+  h1 { font-size: 22px; margin: 4px 0 12px; text-align: center; letter-spacing: .5px; }
+  .player { position: sticky; top: 0; background: #171923; border: 1px solid #2a2d3a; border-radius: 14px; padding: 14px; z-index: 2; }
+  .now { text-align: center; font-size: 20px; font-weight: 600; min-height: 28px; }
+  .sub { text-align: center; color: #9aa0b4; font-size: 14px; margin-top: 2px; }
+  .controls { display: flex; justify-content: center; gap: 14px; margin: 12px 0 8px; }
+  button { font: inherit; color: #fff; background: #2b2f40; border: 1px solid #3b4056; border-radius: 12px; cursor: pointer; }
+  button:active { background: #3d4360; }
+  .controls button { min-width: 96px; height: 72px; font-size: 30px; }
+  .controls .play { min-width: 120px; background: #3a6df0; border-color: #4d7cff; }
+  audio { width: 100%; height: 44px; margin-top: 6px; }
+  ol { list-style: none; padding: 0; margin: 14px 0 0; }
+  li { display: flex; align-items: center; gap: 10px; margin: 8px 0; }
+  li .trk { flex: 1; display: flex; align-items: center; gap: 12px; text-align: left; padding: 12px 14px; min-height: 64px; font-size: 18px; }
+  li .trk .num { color: #8d93a8; width: 28px; font-variant-numeric: tabular-nums; }
+  li .trk .dur { margin-left: auto; color: #8d93a8; font-size: 15px; }
+  li.active .trk { background: #23305a; border-color: #3a6df0; }
+  .tag { font-size: 12px; padding: 2px 7px; border-radius: 8px; background: #3a2a2a; color: #ffb4a0; }
+  footer { color: #6f7488; font-size: 12px; text-align: center; margin: 18px 0 8px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Quintra &middot; Colossus Boss Themes</h1>
+  <div class="player">
+    <div class="now" id="now">Pick a track</div>
+    <div class="sub" id="sub">&nbsp;</div>
+    <div class="controls">
+      <button id="prev" aria-label="Previous">&#9198;</button>
+      <button id="play" class="play" aria-label="Play/Pause">&#9654;</button>
+      <button id="next" aria-label="Next">&#9197;</button>
+    </div>
+    <audio id="audio" controls preload="none"></audio>
+  </div>
+  <ol id="list"></ol>
+  <footer>Rendered from the Quintra ROM's own sound driver (main 565b1ac03). Each track is one full form loop.</footer>
+</main>
+<script>
+(function () {
+  var tracks = [];
+  var cur = -1;
+  var audio = document.getElementById('audio');
+  var list = document.getElementById('list');
+  var now = document.getElementById('now');
+  var sub = document.getElementById('sub');
+  var playBtn = document.getElementById('play');
+
+  function fmt(s) { s = Math.round(s); return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); }
+  function label(t) { return t.name + (t.variant === 'frantic' ? ' (frantic)' : ''); }
+
+  function render() {
+    list.innerHTML = '';
+    tracks.forEach(function (t, i) {
+      var li = document.createElement('li');
+      li.id = 'li' + i;
+      var b = document.createElement('button');
+      b.className = 'trk';
+      b.innerHTML = '<span class="num">' + (i + 1) + '</span><span>' + t.name + '</span>' +
+        (t.variant === 'frantic' ? '<span class="tag">LOW HP</span>' : '') +
+        '<span class="dur">' + fmt(t.seconds) + '</span>';
+      b.onclick = function () { if (cur === i && !audio.paused) { audio.pause(); } else if (cur === i) { audio.play(); } else { load(i, true); } };
+      li.appendChild(b);
+      list.appendChild(li);
+    });
+  }
+  function highlight() {
+    tracks.forEach(function (_, i) { document.getElementById('li' + i).className = (i === cur ? 'active' : ''); });
+  }
+  function load(i, autoplay) {
+    cur = (i + tracks.length) % tracks.length;
+    var t = tracks[cur];
+    audio.src = t.file;
+    now.textContent = label(t);
+    sub.textContent = 'Track ' + (cur + 1) + ' of ' + tracks.length + ' \u00b7 song id ' + t.track_id + ' \u00b7 ' + fmt(t.seconds);
+    highlight();
+    if (autoplay) { var p = audio.play(); if (p && p.catch) p.catch(function () {}); }
+  }
+  document.getElementById('prev').onclick = function () { load(cur <= 0 ? tracks.length - 1 : cur - 1, true); };
+  document.getElementById('next').onclick = function () { load(cur + 1, true); };
+  playBtn.onclick = function () { if (cur < 0) { load(0, true); } else if (audio.paused) { audio.play(); } else { audio.pause(); } };
+  audio.onplay = function () { playBtn.innerHTML = '&#10074;&#10074;'; };
+  audio.onpause = function () { playBtn.innerHTML = '&#9654;'; };
+  audio.onended = function () { load(cur + 1, true); };
+
+  fetch('tracks.json').then(function (r) { return r.json(); }).then(function (j) {
+    tracks = j.records; render();
+  });
+})();
+</script>
+</body>
+</html>
