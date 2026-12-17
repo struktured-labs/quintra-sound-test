@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Quintra - Suno Originals</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body { margin: 0; background: #0e0f14; color: #eee; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 720px; margin: 0 auto; padding: 16px; }
+  h1 { font-size: 22px; margin: 4px 0 12px; text-align: center; letter-spacing: .5px; }
+  a { color: #8fb0ff; }
+  .top { text-align: center; margin: 0 0 10px; font-size: 15px; }
+  .player { position: sticky; top: 0; background: #171923; border: 1px solid #2a2d3a; border-radius: 14px; padding: 12px 14px; z-index: 2; text-align: center; }
+  .player button { font: inherit; color: #fff; background: #3a6df0; border: 1px solid #4d7cff; border-radius: 12px; cursor: pointer; padding: 10px 22px; font-size: 17px; }
+  .player .st { color: #9aa0b4; font-size: 14px; margin-left: 10px; }
+  audio { width: 100%; height: 44px; margin-top: 8px; }
+  .intro, .note { color: #aab; font-size: 14px; line-height: 1.4; }
+  .prompt { background: #171923; border: 1px solid #2a2d3a; border-radius: 12px; padding: 10px 12px; color: #c9cde0; font-size: 13px; line-height: 1.45; }
+  ol { list-style: none; padding: 0; margin: 14px 0 0; }
+  li.card { background: #14161f; border: 1px solid #2a2d3a; border-radius: 14px; padding: 12px 14px; margin: 10px 0; }
+  li.card.active { background: #1b2340; border-color: #3a6df0; }
+  li.card.win { border-color: #c9a23a; }
+  .ttl { font-size: 18px; font-weight: 600; }
+  .num { color: #8d93a8; margin-right: 6px; font-variant-numeric: tabular-nums; }
+  .dur { float: right; color: #8d93a8; font-size: 15px; font-weight: 400; }
+  .round { font-size: 15px; padding: 3px 9px; border-radius: 9px; background: #23305a; color: #a9c1ff; vertical-align: middle; }
+  .badge { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 8px; background: #4a3a12; color: #ffd978; margin: 6px 6px 0 0; }
+  .meta { color: #9aa0b4; font-size: 13px; margin-top: 6px; }
+  .missing { border-style: dashed; color: #aab; }
+  footer { color: #6f7488; font-size: 12px; text-align: center; margin: 18px 0 8px; }
+</style>
+</head>
+<body>
+<main>
+  <p class="top"><a href="./">&larr; Back to the GBC sound test page</a></p>
+  <h1>Quintra &middot; Suno Originals <span class="round">Raw source</span></h1>
+  <p class="intro">The original Suno generations behind the Blood Hydra Suno pilot, before any Game Boy arrangement. These are the raw Suno songs, not the ROM-synthesized GBC renders.</p>
+  <p class="intro"><b>Blood Hydra is the only Quintra track generated with Suno so far.</b> Every other Quintra theme was composed directly in Python/C (<code>scripts/music_themes.py</code>).</p>
+  <div class="prompt"><b>Suno prompt (same for all 8 takes, instrumental, model v6.1):</b><br>
+  &ldquo;8-bit Game Boy chiptune, Mega Man boss battle theme, instrumental, sparse 4-voice arrangement: one clear square-wave lead melody, simple driving bass line, light noise drums, one fast arpeggio counter line, no pads, no reverb, no vocals, steady 160 bpm, minor key, iconic hook, builds to a finger-tapping arpeggio climax&rdquo;</div>
+  <p class="note" style="margin-top:8px">How these were made: Suno's full-song MP3 download was locked behind its download meter, so only Suno's own &ldquo;Get stems&rdquo; exports were saved. Each full mix below is the sum of that take's Suno stems (no added processing, level trimmed only to avoid clipping). The pilot chose two takes from their MIDI: 569c4170 for the hook (sections A&ndash;D) and 83696c64 for the tapping climax (sections E&ndash;H).</p>
+
+  <div class="player" style="margin-top:12px">
+    <button id="playall">&#9654; Play All</button><span class="st" id="st">7 takes</span>
+  </div>
+
+  <ol id="list">
+    <li class="card win" data-name="Blood Hydra take 569c4170 (hook)">
+      <div class="ttl"><span class="num">1</span>Blood Hydra &middot; take 569c4170<span class="dur">1:14</span></div>
+      <span class="badge">&#9733; Pilot winner: hook (A&ndash;D)</span>
+      <div class="meta">Round 3 &middot; &ldquo;Blood Hydra (v1)&rdquo; &middot; 74.0 s &middot; strongest hook (0.32 cell recurrence) &middot; 9 stems: synth, keyboard, bass, drums, guitar, woodwinds, FX, vocals, backing vocals</div>
+      <audio controls preload="none" src="audio/suno-originals/01-blood-hydra-take-569c4170-hook.mp3"></audio>
+    </li>
+    <li class="card win" data-name="Blood Hydra take 83696c64 (climax)">
+      <div class="ttl"><span class="num">2</span>Blood Hydra &middot; take 83696c64<span class="dur">1:48</span></div>
+      <span class="badge">&#9733; Pilot winner: tapping climax (E&ndash;H)</span>
+      <div class="meta">Round 2 &middot; &ldquo;Blood Hydra (v1)&rdquo; &middot; 108.4 s &middot; late tapping climax, peak at bar 49 &middot; the only clean 4-stem split: synth, keyboard, bass, drums</div>
+      <audio controls preload="none" src="audio/suno-originals/02-blood-hydra-take-83696c64-climax.mp3"></audio>
+    </li>
+    <li class="card" data-name="Blood Hydra take ebade731">
+      <div class="ttl"><span class="num">3</span>Blood Hydra &middot; take ebade731<span class="dur">1:15</span></div>
+      <div class="meta">Round 3 &middot; &ldquo;Blood Hydra (v1)&rdquo; &middot; 74.9 s &middot; not selected &middot; 9 stems</div>
+      <audio controls preload="none" src="audio/suno-originals/03-blood-hydra-take-ebade731.mp3"></audio>
+    </li>
+    <li class="card" data-name="Blood Hydra take 330968a0">
+      <div class="ttl"><span class="num">4</span>Blood Hydra &middot; take 330968a0<span class="dur">1:29</span></div>
+      <div class="meta">Round 2 &middot; &ldquo;Blood Hydra (v1)&rdquo; &middot; 88.8 s &middot; not selected &middot; 6 stems</div>
+      <audio controls preload="none" src="audio/suno-originals/04-blood-hydra-take-330968a0.mp3"></audio>
+    </li>
+    <li class="card" data-name="Blood Hydra take bd4d55f9">
+      <div class="ttl"><span class="num">5</span>Blood Hydra &middot; take bd4d55f9<span class="dur">1:46</span></div>
+      <div class="meta">Round 3 &middot; &ldquo;Blood Hydra (v3)&rdquo; &middot; 106.4 s &middot; not selected &middot; 11 stems</div>
+      <audio controls preload="none" src="audio/suno-originals/05-blood-hydra-take-bd4d55f9.mp3"></audio>
+    </li>
+    <li class="card" data-name="Blood Hydra take 73b5ab52">
+      <div class="ttl"><span class="num">6</span>Blood Hydra &middot; take 73b5ab52<span class="dur">1:44</span></div>
+      <div class="meta">Round 3 &middot; &ldquo;Blood Hydra (v3)&rdquo; &middot; 104.0 s &middot; not selected &middot; 7 stems</div>
+      <audio controls preload="none" src="audio/suno-originals/06-blood-hydra-take-73b5ab52.mp3"></audio>
+    </li>
+    <li class="card" data-name="Blood Hydra take 46b1eedc">
+      <div class="ttl"><span class="num">7</span>Blood Hydra &middot; take 46b1eedc<span class="dur">0:51</span></div>
+      <div class="meta">Round 3 &middot; &ldquo;Blood Hydra (v5)&rdquo; &middot; 51.0 s &middot; not selected &middot; 8 stems</div>
+      <audio controls preload="none" src="audio/suno-originals/07-blood-hydra-take-46b1eedc.mp3"></audio>
+    </li>
+    <li class="card missing">
+      <div class="ttl"><span class="num">8</span>Blood Hydra &middot; take ae380ffc<span class="dur">1:25</span></div>
+      <div class="meta">Round 3 &middot; 85.0 s &middot; generated on Suno, but Cloudflare Turnstile blocked its stem export, so no audio for this take was ever saved locally.</div>
+    </li>
+  </ol>
+  <footer>Suno generations from 2026-12-16 (Blood Hydra pilot, quintra #1434). <a href="./">GBC sound test page</a></footer>
+</main>
+<script>
+(function () {
+  var audios = Array.prototype.slice.call(document.querySelectorAll('li.card audio'));
+  var cards = audios.map(function (a) { return a.parentNode; });
+  var btn = document.getElementById('playall');
+  var st = document.getElementById('st');
+  var seq = false, idx = -1;
+  function setBtn() {
+    var playing = audios.some(function (a) { return !a.paused; });
+    btn.innerHTML = (seq && playing) ? '&#10074;&#10074; Stop' : '&#9654; Play All';
+  }
+  function mark() { cards.forEach(function (c, i) { c.classList.toggle('active', i === idx && seq); }); }
+  function playIdx(i) {
+    idx = i;
+    if (i >= audios.length) { seq = false; idx = -1; st.textContent = '7 takes'; mark(); setBtn(); return; }
+    st.textContent = 'Playing ' + (i + 1) + ' of ' + audios.length + ': ' + cards[i].getAttribute('data-name');
+    mark();
+    audios.forEach(function (a, j) { if (j !== i) a.pause(); });
+    var p = audios[i].play(); if (p && p.catch) p.catch(function () {});
+    cards[i].scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+  btn.onclick = function () {
+    if (seq && audios.some(function (a) { return !a.paused; })) {
+      audios.forEach(function (a) { a.pause(); }); seq = false; idx = -1; st.textContent = '7 takes'; mark(); setBtn();
+    } else { seq = true; playIdx(0); }
+  };
+  audios.forEach(function (a, i) {
+    a.addEventListener('play', function () {
+      audios.forEach(function (b, j) { if (j !== i && !b.paused) b.pause(); });
+      if (seq && idx !== i) { idx = i; mark(); }
+      setBtn();
+    });
+    a.addEventListener('pause', setBtn);
+    a.addEventListener('ended', function () { if (seq) playIdx(i + 1); else setBtn(); });
+  });
+})();
+</script>
+</body>
+</html>
