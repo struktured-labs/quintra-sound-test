@@ -45,7 +45,7 @@
    "note": "",
    "seconds": 76.9,
    "peak_dbfs": -12.3,
-   "rms_dbfs": -26.0
+   "rms_dbfs": -26.1
   },
   {
    "n": 3,
@@ -67,7 +67,7 @@
    "note": "",
    "seconds": 76.9,
    "peak_dbfs": -11.0,
-   "rms_dbfs": -23.9
+   "rms_dbfs": -24.0
   },
   {
    "n": 5,
@@ -89,7 +89,7 @@
    "note": "",
    "seconds": 51.3,
    "peak_dbfs": -7.5,
-   "rms_dbfs": -19.8
+   "rms_dbfs": -19.9
   },
   {
    "n": 7,
@@ -111,7 +111,7 @@
    "note": "",
    "seconds": 51.3,
    "peak_dbfs": -7.3,
-   "rms_dbfs": -15.2
+   "rms_dbfs": -15.4
   },
   {
    "n": 9,
@@ -133,7 +133,7 @@
    "note": "",
    "seconds": 42.7,
    "peak_dbfs": -7.0,
-   "rms_dbfs": -14.4
+   "rms_dbfs": -14.6
   },
   {
    "n": 11,
@@ -155,7 +155,7 @@
    "note": "",
    "seconds": 51.3,
    "peak_dbfs": -7.2,
-   "rms_dbfs": -18.6
+   "rms_dbfs": -18.7
   },
   {
    "n": 13,
@@ -177,7 +177,7 @@
    "note": "",
    "seconds": 51.3,
    "peak_dbfs": -7.7,
-   "rms_dbfs": -15.1
+   "rms_dbfs": -15.7
   },
   {
    "n": 15,
@@ -199,7 +199,7 @@
    "note": "",
    "seconds": 42.7,
    "peak_dbfs": -8.0,
-   "rms_dbfs": -15.2
+   "rms_dbfs": -15.4
   },
   {
    "n": 17,
@@ -547,7 +547,7 @@
  "drums": {
   "issue": "struktured-labs/quintra#1456",
   "branch": "lane6/1456-drums",
-  "commit": "163108f8e",
+  "commit": "3310a9560",
   "before": "lane6/1430-boss-music-r2 @ da7f25cd7 (#1433)",
   "renderer": "scripts/render_boss_music.py on the music-only ROM; --theme stage for stage themes",
   "sfx_calls_total": 0
