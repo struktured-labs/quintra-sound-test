@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Quintra - Colossi: Suno Originals vs GBC</title>
+<title>Quintra - Bosses &amp; Riftwild: Suno Originals vs GBC</title>
 <style>
   :root { color-scheme: dark; }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -48,7 +48,7 @@
 <body>
 <main>
   <p class="top"><a href="index.html">&larr; Back to the full GBC sound test</a></p>
-  <h1>Quintra &middot; All 9 Colossi: Suno Originals vs GBC</h1>
+  <h1>Quintra &middot; Bosses &amp; Riftwild: Suno Originals vs GBC</h1>
   <p class="intro">For each Colossus, in stage order: the raw Suno v6.1 instrumental original on the left, and the finished Game Boy Color hardware render on the right.
   Bosses 1&ndash;7 and 9 now play their Suno-based GBC arrangements (#1509), each with its LOW HP (frantic) layer underneath. Where a take&#39;s hook was weaker than round 2&#39;s, round 2&#39;s hook stays and the take supplies the development; each card says which. The renders are music only: every sound effect and boss voice was suppressed during capture.</p>
 
@@ -56,7 +56,7 @@
     <button id="allsuno">&#9654; Play All Suno OGs</button>
     <button id="allgbc" class="gbc">&#9654; Play All GBC</button>
     <button id="stop" class="stop">&#9632; Stop</button>
-    <div class="st" id="st">Tap a button to play straight through all 9 bosses.</div>
+    <div class="st" id="st">Tap a button to play straight through all the tracks.</div>
   </div>
 
   <ol class="bosses" id="bosses">
@@ -123,6 +123,25 @@
         <div class="side"><div class="lbl">GBC Hardware Render <span class="badge b-pilot">GBC (Suno, #1509)</span></div><div class="meta">Suno tritone hook; round 2&#39;s development (the take&#39;s climax is one tapped pitch) &middot; normal &middot; 0:51</div><audio class="gbc" controls preload="none" src="audio/suno-gbc/09-void-lord-normal.mp3"></audio><div class="meta">LOW HP (frantic) &middot; 0:43</div><audio class="lowhp" controls preload="none" src="audio/suno-gbc/09-void-lord-lowhp.mp3"></audio></div>
       </div>
     </li>
+    <li class="boss" data-boss="10">
+      <div class="ttl"><span class="num">&#9733;</span> Hexa Dragmar <span class="badge b-pilot">Final boss</span></div>
+      <div class="pair">
+        <div class="side"><div class="lbl">Suno OG <span class="badge b-suno">Suno v6.1</span></div><div class="meta">Final boss battle theme &middot; Suno take a8c3d903 &middot; 1:03</div><audio class="suno" controls preload="none" src="audio/suno-originals/boss10_hexa_dragmar.mp3"></audio></div>
+        <div class="side nogbc"><div class="lbl">GBC Hardware Render <span class="badge b-gbc">GBC arrangement coming</span></div><div class="meta">No GBC arrangement yet. In the game, Hexa Dragmar currently reuses one of the Colossus themes.</div></div>
+      </div>
+    </li>
+  </ol>
+
+  <h2>Riftwild &middot; secret dungeon</h2>
+  <p class="intro" style="text-align:left">The theme for a Riftwild secret dungeon: when the player finds a secret dungeon, that dungeon gets its own music.</p>
+  <ol class="bosses" id="riftwild">
+    <li class="boss" data-track="riftwild-secret-dungeon">
+      <div class="ttl"><span class="num">&#9670;</span> Riftwild Secret Dungeon</div>
+      <div class="pair">
+        <div class="side"><div class="lbl">Suno OG <span class="badge b-suno">Suno v6.1</span></div><div class="meta">Secret dungeon theme &middot; Suno take 51721a2c &middot; 2:01</div><audio class="suno" controls preload="none" src="audio/suno-originals/riftwild_secret_dungeon.mp3"></audio></div>
+        <div class="side nogbc"><div class="lbl">GBC Hardware Render <span class="badge b-gbc">GBC arrangement coming</span></div><div class="meta">No GBC arrangement yet.</div></div>
+      </div>
+    </li>
   </ol>
 
   <h2>Blood Hydra &middot; all saved Suno pilot takes</h2>
@@ -147,7 +166,7 @@
   var suno = Array.prototype.slice.call(document.querySelectorAll('audio.suno'));
   var gbc = Array.prototype.slice.call(document.querySelectorAll('audio.gbc'));
   var st = document.getElementById('st');
-  var idle = 'Tap a button to play straight through all 9 bosses.';
+  var idle = 'Tap a button to play straight through all the tracks.';
   var seq = null, idx = -1;
 
   function nameOf(a) {
@@ -167,7 +186,7 @@
   function pauseOthers(a) { all.forEach(function (b) { if (b !== a && !b.paused) b.pause(); }); }
   function stopSeq(msg) { seq = null; idx = -1; clearMarks(); st.textContent = msg || idle; }
   function playAt(list, i, kind) {
-    if (i >= list.length) { all.forEach(function (b) { if (!b.paused) b.pause(); }); stopSeq('Finished all 9 ' + (kind === 'suno' ? 'Suno OGs' : 'GBC renders') + '.'); return; }
+    if (i >= list.length) { all.forEach(function (b) { if (!b.paused) b.pause(); }); stopSeq('Finished all ' + list.length + ' ' + (kind === 'suno' ? 'Suno OGs' : 'GBC renders') + '.'); return; }
     seq = kind; idx = i;
     var a = list[i];
     pauseOthers(a);
