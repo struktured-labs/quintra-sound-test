@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Briar Crown GBC A/B Player</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body { margin: 0; padding: 16px; background: #0b0d12; color: #f2f4f8; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 20px; }
+  h1 { font-size: 28px; margin: 0 0 4px; }
+  .sub { color: #aab2c0; font-size: 18px; margin-bottom: 14px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  button { font: inherit; color: #f2f4f8; background: #1c2230; border: 3px solid #3a4458; border-radius: 14px; min-height: 72px; padding: 10px 14px; font-size: 22px; font-weight: 600; cursor: pointer; }
+  button.on { background: #1f6feb; border-color: #79b8ff; color: #fff; }
+  button:disabled { opacity: .45; }
+  button small { display: block; font-weight: 400; font-size: 16px; color: #c9d1dc; }
+  .modes { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+  .modes button.on { background: #b83280; border-color: #f687c8; }
+  #now { margin: 16px 0 8px; font-size: 24px; font-weight: 700; }
+  #note { color: #ffd166; font-size: 18px; min-height: 24px; }
+  .transport { display: grid; grid-template-columns: 1fr 2fr 1fr; gap: 12px; margin-top: 10px; }
+  .transport button { min-height: 88px; font-size: 30px; }
+  #play { background: #238636; border-color: #56d364; }
+  .seek { display: flex; align-items: center; gap: 14px; margin-top: 14px; }
+  input[type=range] { flex: 1; height: 64px; accent-color: #79b8ff; }
+  #time { font-variant-numeric: tabular-nums; font-size: 24px; min-width: 150px; text-align: right; }
+  table { width: 100%; border-collapse: collapse; margin-top: 18px; font-size: 18px; background: #12161f; border-radius: 12px; overflow: hidden; }
+  th, td { padding: 10px 8px; border-bottom: 1px solid #2a3140; text-align: right; }
+  th:first-child, td:first-child { text-align: left; }
+  th { background: #1c2230; }
+  td.na { color: #8b93a3; font-style: italic; }
+  .foot { color: #8b93a3; font-size: 16px; margin-top: 12px; }
+  a { color: #79b8ff; }
+</style>
+</head>
+<body>
+<h1>Briar Crown &middot; GBC A/B Player</h1>
+<div class="sub">Tap a version to switch at the same moment in the song. 164 BPM &middot; E minor</div>
+
+<div class="grid">
+  <button id="v-og" data-v="og">Suno Original<small>reference</small></button>
+  <button id="v-v1" data-v="v1">GBC v1 (#1565 Demucs)<small>tighter voices</small></button>
+  <button id="v-v2" data-v="v2">GBC v2 (Expressive Demucs)<small>plucks, vibrato, duty contrast</small></button>
+  <button id="v-v3" data-v="v3" disabled>GBC v3 (Expressive Suno MIDI)<small>not available yet</small></button>
+</div>
+<div class="modes">
+  <button id="m-normal" data-m="normal">Normal</button>
+  <button id="m-lowhp" data-m="lowhp">LOW HP</button>
+</div>
+
+<div id="now"></div>
+<div id="note"></div>
+
+<div class="transport">
+  <button id="back">-10s</button>
+  <button id="play">&#9654; Play</button>
+  <button id="fwd">+10s</button>
+</div>
+<div class="seek">
+  <input type="range" id="seek" min="0" max="1000" value="0" aria-label="Seek">
+  <div id="time">0:00 / 0:00</div>
+</div>
+
+<table>
+  <tr><th>Metric (normal)</th><th>v1 #1565</th><th>v2 Expressive</th><th>v3 Suno MIDI</th></tr>
+  <tr><td>Lead gate (top voice)</td><td>99.6%</td><td>100.0%</td><td class="na">n/a</td></tr>
+  <tr><td>Lead leaps of a 5th or more</td><td>50.4%</td><td>32.4%</td><td class="na">n/a</td></tr>
+  <tr><td>Lead on stem's loudest pitch</td><td>44.7%</td><td>47.6%</td><td class="na">n/a</td></tr>
+  <tr><td>Drums F1</td><td>1.000</td><td>1.000</td><td class="na">n/a</td></tr>
+  <tr><td>Heard loudness r</td><td>0.757</td><td>0.952</td><td class="na">n/a</td></tr>
+  <tr><td>Bass score (reported)</td><td>69.2%</td><td>69.2%</td><td class="na">n/a</td></tr>
+  <tr><td>RMS level</td><td>-26.2 dB</td><td>-31.7 dB</td><td class="na">n/a</td></tr>
+  <tr><td>Crest factor</td><td>14.0 dB</td><td>18.1 dB</td><td class="na">n/a</td></tr>
+  <tr><td>Length</td><td>1:11</td><td>1:11</td><td class="na">n/a</td></tr>
+</table>
+<div class="foot">v3 (arranged from Suno's own per-stem MIDI) is pending: Suno's stem extraction was blocked by a Cloudflare "Verify you are human" check, so no Suno MIDI has been downloaded yet. <a href="../suno-originals.html">All Suno originals</a></div>
+
+<audio id="a" preload="auto"></audio>
+<script>
+(function () {
+  var SRC = {
+    og:  { normal: "../audio/suno-originals/boss2_briar_crown.mp3", lowhp: "../audio/suno-originals/boss2_briar_crown.mp3" },
+    v1:  { normal: "../audio/suno-gbc-tight/02-briar-crown-normal.mp3", lowhp: "../audio/suno-gbc-tight/02-briar-crown-lowhp.mp3" },
+    v2:  { normal: "../audio/suno-gbc-expressive/02-briar-crown-normal.mp3", lowhp: "../audio/suno-gbc-expressive/02-briar-crown-lowhp.mp3" }
+  };
+  var NAME = { og: "Suno Original", v1: "GBC v1 (#1565 Demucs)", v2: "GBC v2 (Expressive Demucs)" };
+  var a = document.getElementById("a");
+  var cur = "og", mode = "normal", wantPlay = false, pendingSeek = null, scrubbing = false;
+
+  function fmt(t) { if (!isFinite(t)) t = 0; t = Math.max(0, t); var m = Math.floor(t / 60), s = Math.floor(t % 60); return m + ":" + (s < 10 ? "0" : "") + s; }
+  function srcFor(v, m) { return SRC[v][v === "og" ? "normal" : m]; }
+
+  function load(v, m, t, play) {
+    cur = v; mode = m;
+    pendingSeek = t || 0; wantPlay = play;
+    a.src = srcFor(v, m);
+    a.load();
+    paint();
+  }
+  function applyPending() {
+    if (pendingSeek === null) return;
+    var t = pendingSeek; pendingSeek = null;
+    var d = a.duration;
+    if (isFinite(d) && d > 0) t = Math.min(t, Math.max(0, d - 0.25));
+    try { a.currentTime = t; } catch (e) {}
+    if (wantPlay) { var p = a.play(); if (p && p.catch) p.catch(function () {}); }
+  }
+  a.addEventListener("loadedmetadata", applyPending);
+  a.addEventListener("canplay", applyPending);
+
+  function paint() {
+    ["og", "v1", "v2", "v3"].forEach(function (v) { document.getElementById("v-" + v).className = (v === cur ? "on" : ""); });
+    document.getElementById("v-v3").disabled = true;
+    document.getElementById("m-normal").className = (mode === "normal" ? "on" : "");
+    document.getElementById("m-lowhp").className = (mode === "lowhp" ? "on" : "");
+    document.getElementById("now").textContent = NAME[cur] + (cur === "og" ? "" : " \u00b7 " + (mode === "lowhp" ? "LOW HP" : "Normal"));
+    document.getElementById("note").textContent = (cur === "og" && mode === "lowhp") ? "Suno Original is reference-only: it has no LOW HP version, so the original keeps playing." : "";
+    document.getElementById("play").innerHTML = a.paused ? "&#9654; Play" : "&#10074;&#10074; Pause";
+  }
+
+  function switchTo(v, m) {
+    if (v === "v3") return;
+    var t = a.currentTime || 0;
+    var playing = !a.paused || wantPlay;
+    if (v === cur && srcFor(v, m) === srcFor(cur, mode)) { mode = m; paint(); return; }
+    a.pause();
+    load(v, m, t, playing);
+  }
+
+  ["og", "v1", "v2"].forEach(function (v) {
+    document.getElementById("v-" + v).addEventListener("click", function () { switchTo(v, mode); });
+  });
+  document.getElementById("m-normal").addEventListener("click", function () { switchTo(cur, "normal"); });
+  document.getElementById("m-lowhp").addEventListener("click", function () { switchTo(cur, "lowhp"); });
+
+  document.getElementById("play").addEventListener("click", function () {
+    if (a.paused) { wantPlay = true; var p = a.play(); if (p && p.catch) p.catch(function () {}); }
+    else { wantPlay = false; a.pause(); }
+    paint();
+  });
+  function nudge(dt) { var d = a.duration || 0; a.currentTime = Math.max(0, Math.min(d ? d - 0.1 : 1e9, (a.currentTime || 0) + dt)); }
+  document.getElementById("back").addEventListener("click", function () { nudge(-10); });
+  document.getElementById("fwd").addEventListener("click", function () { nudge(10); });
+
+  var seek = document.getElementById("seek");
+  seek.addEventListener("input", function () { scrubbing = true; var d = a.duration || 0; document.getElementById("time").textContent = fmt(d * seek.value / 1000) + " / " + fmt(d); });
+  seek.addEventListener("change", function () { var d = a.duration || 0; if (d) a.currentTime = d * seek.value / 1000; scrubbing = false; });
+
+  function tick() {
+    var d = a.duration || 0;
+    if (!scrubbing) {
+      seek.value = d ? Math.round(1000 * (a.currentTime || 0) / d) : 0;
+      document.getElementById("time").textContent = fmt(a.currentTime) + " / " + fmt(d);
+    }
+    document.getElementById("play").innerHTML = a.paused ? "&#9654; Play" : "&#10074;&#10074; Pause";
+  }
+  a.addEventListener("timeupdate", tick);
+  a.addEventListener("play", paint);
+  a.addEventListener("pause", paint);
+  a.addEventListener("ended", function () { wantPlay = false; paint(); });
+  setInterval(tick, 500);
+
+  load("og", "normal", 0, false);
+})();
+</script>
+</body>
+</html>
