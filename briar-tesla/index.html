@@ -43,7 +43,7 @@
   <button id="v-v1" data-v="v1">GBC v1 (#1565 Demucs)<small>tighter voices</small></button>
   <button id="v-v2" data-v="v2">GBC v2 (Expressive Demucs)<small>plucks, vibrato, duty contrast</small></button>
   <button id="v-v3m" data-v="v3m">GBC v3 Melody<small>lead on top, 16th-tight, chugging bass</small></button>
-  <button id="v-v3" data-v="v3" disabled>GBC v3 (Expressive Suno MIDI)<small>not available yet</small></button>
+  <button id="v-v3" data-v="v3">GBC v3 (Expressive Suno MIDI)<small>Suno per-stem MIDI, cleaner melody</small></button>
 </div>
 <div class="modes">
   <button id="m-normal" data-m="normal">Normal</button>
@@ -65,19 +65,19 @@
 
 <table>
   <tr><th>Metric (normal)</th><th>v1 #1565</th><th>v2 Expressive</th><th>v3 Melody</th><th>v3 Suno MIDI</th></tr>
-  <tr><td>Lead gate (top voice)</td><td>99.6%</td><td>100.0%</td><td>99.7%</td><td class="na">n/a</td></tr>
-  <tr><td>Lead leaps of a 5th or more</td><td>50.4%</td><td>32.4%</td><td>14.5%</td><td class="na">n/a</td></tr>
-  <tr><td>Lead on stem's loudest pitch</td><td>44.7%</td><td>47.6%</td><td>44.7%</td><td class="na">n/a</td></tr>
-  <tr><td>Drums F1</td><td>1.000</td><td>1.000</td><td>0.997</td><td class="na">n/a</td></tr>
-  <tr><td>Heard loudness r</td><td>0.757</td><td>0.952</td><td>0.994</td><td class="na">n/a</td></tr>
-  <tr><td>Bass score (reported)</td><td>69.2%</td><td>69.2%</td><td>85.1%</td><td class="na">n/a</td></tr>
-  <tr><td>RMS level</td><td>-26.2 dB</td><td>-31.7 dB</td><td>-27.6 dB</td><td class="na">n/a</td></tr>
-  <tr><td>Crest factor</td><td>14.0 dB</td><td>18.1 dB</td><td>15.7 dB</td><td class="na">n/a</td></tr>
-  <tr><td>Length</td><td>1:11</td><td>1:11</td><td>1:11</td><td class="na">n/a</td></tr>
-  <tr><td>Lead over bass (CH2 &minus; CH3 RMS)</td><td class="na">n/a</td><td>-1.0 dB</td><td>+4.4 dB</td><td class="na">n/a</td></tr>
-  <tr><td>Onsets off the 16th grid</td><td>199</td><td>196</td><td>0</td><td class="na">n/a</td></tr>
+  <tr><td>Lead gate (top voice)</td><td>99.6%</td><td>100.0%</td><td>99.7%</td><td>99.6%</td></tr>
+  <tr><td>Lead leaps of a 5th or more</td><td>50.4%</td><td>32.4%</td><td>14.5%</td><td>6.5%</td></tr>
+  <tr><td>Lead on stem's loudest pitch</td><td>44.7%</td><td>47.6%</td><td>44.7%</td><td>47.6%</td></tr>
+  <tr><td>Drums F1</td><td>1.000</td><td>1.000</td><td>0.997</td><td>0.997</td></tr>
+  <tr><td>Heard loudness r</td><td>0.757</td><td>0.952</td><td>0.994</td><td>0.831</td></tr>
+  <tr><td>Bass score (reported)</td><td>69.2%</td><td>69.2%</td><td>85.1%</td><td>43.6%*</td></tr>
+  <tr><td>RMS level</td><td>-26.2 dB</td><td>-31.7 dB</td><td>-27.6 dB</td><td>-27.6 dB</td></tr>
+  <tr><td>Crest factor</td><td>14.0 dB</td><td>18.1 dB</td><td>15.7 dB</td><td>15.7 dB</td></tr>
+  <tr><td>Length</td><td>1:11</td><td>1:11</td><td>1:11</td><td>1:11</td></tr>
+  <tr><td>Lead over bass (CH2 &minus; CH3 RMS)</td><td class="na">n/a</td><td>-1.0 dB</td><td>+4.4 dB</td><td>+4.1 dB</td></tr>
+  <tr><td>Onsets off the 16th grid</td><td>199</td><td>196</td><td>0</td><td>0</td></tr>
 </table>
-<div class="foot">v3 Melody: the lead is extracted as a singing line off the tapped pedal (CH1 plays the taps underneath), every line is snapped to the take's 16th grid, and the bass chugs its 8th-note pedal; the lead now sits 4.4 dB over the bass, where v2 had the bass louder. #1528 gate PASS on all 5 songs. v3 (arranged from Suno's own per-stem MIDI) is pending: Suno's stem extraction was blocked by a Cloudflare "Verify you are human" check, so no Suno MIDI has been downloaded yet. <a href="../suno-originals.html">All Suno originals</a></div>
+<div class="foot">v3 Melody: the lead is extracted as a singing line off the tapped pedal (CH1 plays the taps underneath), every line is snapped to the take's 16th grid, and the bass chugs its 8th-note pedal; the lead now sits 4.4 dB over the bass, where v2 had the bass louder. #1528 gate PASS on all 5 songs. v3 Suno MIDI: arranged from Suno's own per-stem MIDI (Synth + Keyboard + Bass, clip 091a9cd7) on the same 16th grid &amp; Melody v3 driver — cuts &ge;5th lead leaps from 14.5% to 6.5%, octave jumps from 14 to 1, and stolen drops from 6.2% to 1.1% (#1528 gate PASS). *Bass score is measured against raw polyphonic Suno Bass.mid (773 events reduced to 337 monophonic wave notes). <a href="../suno-originals.html">All Suno originals</a></div>
 
 <audio id="a" preload="auto"></audio>
 <script>
@@ -86,9 +86,10 @@
     og:  { normal: "../audio/suno-originals/boss2_briar_crown.mp3", lowhp: "../audio/suno-originals/boss2_briar_crown.mp3" },
     v1:  { normal: "../audio/suno-gbc-tight/02-briar-crown-normal.mp3", lowhp: "../audio/suno-gbc-tight/02-briar-crown-lowhp.mp3" },
     v2:  { normal: "../audio/suno-gbc-expressive/02-briar-crown-normal.mp3", lowhp: "../audio/suno-gbc-expressive/02-briar-crown-lowhp.mp3" },
-    v3m: { normal: "../audio/suno-gbc-melody-v3/02-briar-crown-normal.mp3", lowhp: "../audio/suno-gbc-melody-v3/02-briar-crown-lowhp.mp3" }
+    v3m: { normal: "../audio/suno-gbc-melody-v3/02-briar-crown-normal.mp3", lowhp: "../audio/suno-gbc-melody-v3/02-briar-crown-lowhp.mp3" },
+    v3:  { normal: "../audio/suno-gbc-suno-midi/02-briar-crown-normal.mp3", lowhp: "../audio/suno-gbc-suno-midi/02-briar-crown-lowhp.mp3" }
   };
-  var NAME = { og: "Suno Original", v1: "GBC v1 (#1565 Demucs)", v2: "GBC v2 (Expressive Demucs)", v3m: "GBC v3 Melody" };
+  var NAME = { og: "Suno Original", v1: "GBC v1 (#1565 Demucs)", v2: "GBC v2 (Expressive Demucs)", v3m: "GBC v3 Melody", v3: "GBC v3 (Expressive Suno MIDI)" };
   var a = document.getElementById("a");
   var cur = "og", mode = "normal", wantPlay = false, pendingSeek = null, scrubbing = false;
 
@@ -115,7 +116,6 @@
 
   function paint() {
     ["og", "v1", "v2", "v3m", "v3"].forEach(function (v) { document.getElementById("v-" + v).className = (v === cur ? "on" : ""); });
-    document.getElementById("v-v3").disabled = true;
     document.getElementById("m-normal").className = (mode === "normal" ? "on" : "");
     document.getElementById("m-lowhp").className = (mode === "lowhp" ? "on" : "");
     document.getElementById("now").textContent = NAME[cur] + (cur === "og" ? "" : " \u00b7 " + (mode === "lowhp" ? "LOW HP" : "Normal"));
@@ -124,7 +124,6 @@
   }
 
   function switchTo(v, m) {
-    if (v === "v3") return;
     var t = a.currentTime || 0;
     var playing = !a.paused || wantPlay;
     if (v === cur && srcFor(v, m) === srcFor(cur, mode)) { mode = m; paint(); return; }
@@ -132,7 +131,7 @@
     load(v, m, t, playing);
   }
 
-  ["og", "v1", "v2", "v3m"].forEach(function (v) {
+  ["og", "v1", "v2", "v3m", "v3"].forEach(function (v) {
     document.getElementById("v-" + v).addEventListener("click", function () { switchTo(v, mode); });
   });
   document.getElementById("m-normal").addEventListener("click", function () { switchTo(cur, "normal"); });
