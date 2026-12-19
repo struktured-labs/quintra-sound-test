@@ -43,12 +43,15 @@
   <button id="v-v1" data-v="v1">GBC v1 (#1565 Demucs)<small>tighter voices</small></button>
   <button id="v-v2" data-v="v2">GBC v2 (Expressive Demucs)<small>plucks, vibrato, duty contrast</small></button>
   <button id="v-v3m" data-v="v3m">GBC v3 Melody<small>lead on top, 16th-tight, chugging bass</small></button>
-  <button id="v-v3" data-v="v3">GBC v3 (Expressive Suno MIDI)<small>Suno per-stem MIDI, cleaner melody</small></button>
+  <button id="v-v3" data-v="v3">GBC v3 (Expressive Suno MIDI)<small>Suno per-stem MIDI, cleaner melody &middot; PyBoy 8-bit capture</small></button>
+  <button id="v-sb16" data-v="sb16">GBC v3 (16-bit SameBoy)<small>same v3 Suno MIDI ROM, hardware-accurate 16-bit capture</small></button>
 </div>
 <div class="modes">
   <button id="m-normal" data-m="normal">Normal</button>
   <button id="m-lowhp" data-m="lowhp">LOW HP</button>
 </div>
+
+<div class="foot">Static check (Normal only): <a href="../audio/suno-gbc-suno-midi/02-briar-crown-sameboy16.mp3">SameBoy 16-bit</a> &middot; <a href="../audio/suno-gbc-suno-midi/02-briar-crown-normal.mp3">PyBoy 8-bit (published)</a> &middot; <a href="../audio/suno-gbc-suno-midi/diag-pyboy8-deglitched.mp3">PyBoy with its 60 Hz zero-sample clicks repaired</a> &middot; <a href="../audio/suno-gbc-suno-midi/diag-pyboy8-ch4muted.mp3">PyBoy, CH4 drums muted</a> &middot; <a href="../audio/suno-gbc-suno-midi/diag-sameboy16-ch4muted.mp3">SameBoy, CH4 drums muted</a></div>
 
 <div id="now"></div>
 <div id="note"></div>
@@ -87,9 +90,10 @@
     v1:  { normal: "../audio/suno-gbc-tight/02-briar-crown-normal.mp3", lowhp: "../audio/suno-gbc-tight/02-briar-crown-lowhp.mp3" },
     v2:  { normal: "../audio/suno-gbc-expressive/02-briar-crown-normal.mp3", lowhp: "../audio/suno-gbc-expressive/02-briar-crown-lowhp.mp3" },
     v3m: { normal: "../audio/suno-gbc-melody-v3/02-briar-crown-normal.mp3", lowhp: "../audio/suno-gbc-melody-v3/02-briar-crown-lowhp.mp3" },
-    v3:  { normal: "../audio/suno-gbc-suno-midi/02-briar-crown-normal.mp3", lowhp: "../audio/suno-gbc-suno-midi/02-briar-crown-lowhp.mp3" }
+    v3:  { normal: "../audio/suno-gbc-suno-midi/02-briar-crown-normal.mp3", lowhp: "../audio/suno-gbc-suno-midi/02-briar-crown-lowhp.mp3" },
+    sb16: { normal: "../audio/suno-gbc-suno-midi/02-briar-crown-sameboy16.mp3", lowhp: "../audio/suno-gbc-suno-midi/02-briar-crown-sameboy16.mp3" }
   };
-  var NAME = { og: "Suno Original", v1: "GBC v1 (#1565 Demucs)", v2: "GBC v2 (Expressive Demucs)", v3m: "GBC v3 Melody", v3: "GBC v3 (Expressive Suno MIDI)" };
+  var NAME = { og: "Suno Original", v1: "GBC v1 (#1565 Demucs)", v2: "GBC v2 (Expressive Demucs)", v3m: "GBC v3 Melody", v3: "GBC v3 (Expressive Suno MIDI)", sb16: "GBC v3 (16-bit SameBoy)" };
   var a = document.getElementById("a");
   var cur = "og", mode = "normal", wantPlay = false, pendingSeek = null, scrubbing = false;
 
@@ -115,7 +119,7 @@
   a.addEventListener("canplay", applyPending);
 
   function paint() {
-    ["og", "v1", "v2", "v3m", "v3"].forEach(function (v) { document.getElementById("v-" + v).className = (v === cur ? "on" : ""); });
+    ["og", "v1", "v2", "v3m", "v3", "sb16"].forEach(function (v) { document.getElementById("v-" + v).className = (v === cur ? "on" : ""); });
     document.getElementById("m-normal").className = (mode === "normal" ? "on" : "");
     document.getElementById("m-lowhp").className = (mode === "lowhp" ? "on" : "");
     document.getElementById("now").textContent = NAME[cur] + (cur === "og" ? "" : " \u00b7 " + (mode === "lowhp" ? "LOW HP" : "Normal"));
@@ -131,7 +135,7 @@
     load(v, m, t, playing);
   }
 
-  ["og", "v1", "v2", "v3m", "v3"].forEach(function (v) {
+  ["og", "v1", "v2", "v3m", "v3", "sb16"].forEach(function (v) {
     document.getElementById("v-" + v).addEventListener("click", function () { switchTo(v, mode); });
   });
   document.getElementById("m-normal").addEventListener("click", function () { switchTo(cur, "normal"); });
