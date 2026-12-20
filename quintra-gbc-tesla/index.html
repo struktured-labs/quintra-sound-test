@@ -1,216 +1,134 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Quintra All 10 &middot; GBC A/B Player</title>
+<title>Quintra · GBC sound test</title>
 <style>
-  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  body { margin: 0; padding: 16px; background: #0b0d12; color: #f2f4f8; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 20px; }
-  h1 { font-size: 28px; margin: 0 0 4px; }
-  .sub { color: #aab2c0; font-size: 18px; margin-bottom: 14px; }
-  .tracks { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
-  @media (max-width: 900px) { .tracks { grid-template-columns: repeat(2, 1fr); } }
-  button { font: inherit; color: #f2f4f8; background: #1c2230; border: 3px solid #3a4458; border-radius: 14px; min-height: 72px; padding: 10px 12px; font-size: 21px; font-weight: 600; cursor: pointer; }
-  button.on { background: #1f6feb; border-color: #79b8ff; color: #fff; }
-  button small { display: block; font-weight: 400; font-size: 15px; color: #c9d1dc; }
-  .ab { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
-  .ab button { min-height: 92px; font-size: 26px; }
-  #v-og.on { background: #6d3fd1; border-color: #b79cff; }
-  #v-gbc.on { background: #1f8a5b; border-color: #56d69a; }
-  #now { margin: 16px 0 8px; font-size: 24px; font-weight: 700; }
-  .transport { display: grid; grid-template-columns: 1fr 1fr 2fr 1fr 1fr; gap: 10px; margin-top: 10px; }
-  .transport button { min-height: 88px; font-size: 26px; }
-  #play { background: #238636; border-color: #56d364; }
-  #all.on { background: #b83280; border-color: #f687c8; }
-  .seek { display: flex; align-items: center; gap: 14px; margin-top: 14px; }
-  input[type=range] { flex: 1; height: 64px; accent-color: #79b8ff; }
-  #time { font-variant-numeric: tabular-nums; font-size: 24px; min-width: 150px; text-align: right; }
-  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 16px; }
-  @media (max-width: 900px) { .stats { grid-template-columns: repeat(2, 1fr); } }
-  .stat { background: #12161f; border: 1px solid #2a3140; border-radius: 12px; padding: 10px 12px; }
-  .stat b { display: block; font-size: 24px; }
-  .stat span { color: #aab2c0; font-size: 15px; }
-  .note { color: #ffd166; font-size: 17px; margin-top: 10px; }
-  table { width: 100%; border-collapse: collapse; margin-top: 18px; font-size: 17px; background: #12161f; border-radius: 12px; overflow: hidden; }
-  th, td { padding: 9px 7px; border-bottom: 1px solid #2a3140; text-align: right; }
-  th:first-child, td:first-child { text-align: left; }
-  th { background: #1c2230; }
-  tr.cur td { background: #1b2340; }
-  .foot { color: #8b93a3; font-size: 16px; margin-top: 12px; line-height: 1.45; }
-  a { color: #79b8ff; }
-</style>
-</head>
-<body>
-<h1>Quintra &middot; All 10 GBC Tracks A/B</h1>
-<div class="sub">Suno Original vs pop-free SameBoy 16-bit GBC. Tap A or B to switch at the same moment in the song. Official Suno per-stem MIDI only.</div>
-
-<div class="tracks" id="tracks"></div>
-
-<div class="ab">
-  <button id="v-og">A &middot; Suno Original<small>reference</small></button>
-  <button id="v-gbc">B &middot; SameBoy 16-bit GBC<small>best GBC arrangement</small></button>
-</div>
-
-<div id="now"></div>
-
-<div class="transport">
-  <button id="prev">&#9198; Prev</button>
-  <button id="back">-10s</button>
-  <button id="play">&#9654; Play</button>
-  <button id="fwd">+10s</button>
-  <button id="next">Next &#9197;</button>
-</div>
-<div class="seek">
-  <input type="range" id="seek" min="0" max="1000" value="0" aria-label="Seek">
-  <div id="time">0:00 / 0:00</div>
-</div>
-<div class="transport" style="grid-template-columns: 1fr;">
-  <button id="all">&#9654; Play All 10 (current A/B side)</button>
-</div>
-
-<div class="stats" id="stats"></div>
-<div class="note" id="gatenote"></div>
-
-<table id="tbl">
-  <thead><tr><th>Track</th><th>Length</th><th>Lead over bass<br>CH2 &minus; CH3</th><th>Lead</th><th>Drums F1 / class</th><th>Lead leaps &ge;5th</th><th>DAC pops</th></tr></thead>
-  <tbody></tbody>
-</table>
-<div class="foot">All 10 GBC renders are SameBoy 16-bit captures of the Quintra GBC song-mode driver with the #1603 pop fix (pulse DACs stay on through rests), arranged from official Suno per-stem MIDI with the Melody v3 approach: CH2 lead on top, CH1 counter/arp, pulsing CH3 wave bass, #1459/#1503 CH4 drum kit. 0 DAC pops, 0 SFX calls, 0 odd-32nd flams and 0 clipped samples on every track. Briar Crown is the certified v3 gold standard (MD5 eb900896&hellip;). <a href="../suno-originals.html">Suno originals page</a> &middot; <a href="../briar-tesla/">Briar Crown version history A/B</a></div>
-
-<audio id="a" preload="auto"></audio>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{background:#0d1119;color:#eef3fc;font:17px system-ui;margin:0}
+main{max-width:1080px;margin:auto;padding:18px}
+header,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{margin-bottom:18px}strong,small,output,.number{font:600 14px ui-monospace,monospace;letter-spacing:.04em}
+strong,.number{color:#8cedc0}strong{letter-spacing:.15em}
+a{color:#abd1ff;text-underline-offset:4px}
+button{cursor:pointer;color:inherit;background:#1b2331;border:1px solid #38475d;border-radius:12px;min-height:60px;padding:10px;font:600 18px system-ui}
+button:hover,button:focus-visible{border-color:#95edcc}
+#songs,#versions,#controls{display:grid;gap:9px}
+#songs{grid-template-columns:repeat(5,1fr)}
+#songs button{text-align:left;padding:10px 13px;line-height:1.25}
+.number{display:block;margin-bottom:5px}
+#songs [aria-pressed=true]{border-color:#86edc0;background:#193c35}
+section{margin:16px 0;background:#141c29;padding:20px;border-radius:16px;border:1px solid #303d53}
+h1{font-size:clamp(28px,4vw,40px);letter-spacing:-.035em;margin:0}
+small,output,summary{color:#b6c5d9}
+#versions{grid-template-columns:repeat(3,1fr);margin:16px 0 10px}
+#versions button{font-size:21px;min-height:68px}
+#versions [aria-pressed=true],#play{background:#8cedc0;border-color:#8cedc0;color:#0b3025}
+#versions button:first-child[aria-pressed=true]{background:#d5b7ff;border-color:#d5b7ff}
+#versions button:nth-child(2)[aria-pressed=true]{background:#acccff;border-color:#acccff}
+#controls{grid-template-columns:1fr 1fr 2fr 1fr 1fr;margin:10px 0 16px}
+#seek{accent-color:#8cedc0;width:100%;height:36px;margin:0}
+#play{background:#eaf1fd;border-color:#eaf1fd}
+#all[aria-pressed=true]{background:#78aaff;color:#0d1119}
+#jump{color:#8cedc0}
+#status{font-size:15px;min-height:1.5em;color:#c4d3e8}
+details,p,footer{font-size:16px;line-height:1.5;color:#b6c5d9}
+summary{cursor:pointer;padding:12px 0}
+footer{margin:16px 0}
+@media(max-width:760px){#songs{grid-template-columns:repeat(2,1fr)}#songs button{min-height:50px;font-size:15px;padding:8px}.number{display:inline;margin-right:6px}main{padding:10px}section{padding:12px}#versions button,#controls button{font-size:15px;padding:5px}#versions,#controls,#songs{gap:5px}#controls{grid-template-columns:1fr 1fr 1.5fr 1fr 1fr}.row{gap:8px}.actions button{flex:auto;font-size:15px}}
+</style></head>
+<body><main>
+<header><strong>▂▆▄█ &nbsp;QUINTRA / GBC</strong><a href="../suno-originals.html">Full catalog</a></header>
+<nav id="songs" aria-label="Choose a song"></nav>
+<section>
+<div class="row"><h1></h1><small id="meta"></small></div>
+<div id="versions" aria-label="Compare recordings"><button>Suno original</button><button>Previous GBC</button><button>Revised GBC</button></div>
+<input type="range" id="seek" aria-label="Seek" min="0" max="1" value="0" step=".01">
+<div class="row"><output id="now">0:00</output><output id="bar"></output><output id="end"></output></div>
+<div id="controls"><button id="prev">Prev</button><button id="back">−10s</button><button id="play">Play</button><button id="fwd">+10s</button><button id="next">Next</button></div>
+<div class="row actions"><button id="all" aria-pressed="false">Play all 10</button><button id="jump">Sun Golem phrase · 1:34</button><a id="low">Low HP ↗</a></div>
+<audio preload="auto"></audio>
+</section>
+<div id="status" role="status"></div>
+<p>Switch versions at the same point in the song. The Suno reference starts at the fitted downbeat. Both GBC mixes come from SameBoy’s 16-bit output. Playback levels are matched across the three versions.</p>
+<details><summary>Arrangement and test results</summary>
+<p>The revised mix softens competing pulse attacks, narrows high vibrato and adjusts harmony and bar volume. Listen for the falling line in Sun Golem that the previous mix held on one pitch.</p>
+<p id="metrics"></p><p id="flags"></p>
+<p>The full cartridge check compares timing, notes, drums, loudness and harmonic changes against the source. The loudness correlation here uses the SameBoy captures. A correlation of 1 means both recordings follow the same volume contour.</p>
+</details>
+<footer><a href="previous.html">December 19 player</a><a href="../">All sound tests</a><a id="mp3">Open selected MP3</a></footer>
+</main>
+<script src="mix-20261220/tracks.js"></script>
 <script>
-(function () {
-  var T = [
-    { id: "01", name: "Crystal Colossus", og: "../audio/suno-originals/boss1_crystal_colossus.mp3", gbc: "audio/01-crystal-colossus-sameboy16.mp3", len: "1:49", ch: "+3.22 dB", lead: "1.000", drums: "0.993 / 1.000", leaps: "6.9%", midi: "Synth + Keyboard + Brass + Bass + Drums", gate: "#1528: 2 section chroma-change flags (bars 11, 31)." },
-    { id: "02", name: "Briar Crown", og: "../audio/suno-originals/boss2_briar_crown.mp3", gbc: "../audio/suno-gbc-suno-midi/02-briar-crown-sameboy16.mp3", len: "1:11", ch: "+4.1 dB", lead: "99.6%", drums: "0.997", leaps: "6.5%", midi: "Synth + Keyboard + Bass + Drums", gate: "Certified v3 gold standard. #1528 gate PASS.", cert: true },
-    { id: "03", name: "Kilnback", og: "../audio/suno-originals/boss3_kilnback.mp3", gbc: "audio/03-kilnback-sameboy16.mp3", len: "0:52", ch: "+5.68 dB", lead: "0.984", drums: "0.988 / 0.998", leaps: "4.1%", midi: "Synth + Keyboard + Bass + Drums", gate: "#1528: lead dip at bar 28 + 2 section chroma-change flags." },
-    { id: "04", name: "Frost Wyrm", og: "../audio/suno-originals/boss4_frost_wyrm.mp3", gbc: "audio/04-frost-wyrm-sameboy16.mp3", len: "1:50", ch: "+8.52 dB", lead: "1.000", drums: "0.989 / 0.983", leaps: "1.5%", midi: "Synth + Keyboard + Strings + Bass + Drums", gate: "#1528: 3 section chroma-change flags." },
-    { id: "05", name: "Mire Sovereign", og: "../audio/suno-originals/boss5_mire_sovereign.mp3", gbc: "audio/05-mire-sovereign-sameboy16.mp3", len: "2:17", ch: "+7.87 dB", lead: "0.973", drums: "0.976 / 0.999", leaps: "7.1%", midi: "Synth + Keyboard + Brass + Bass + Drums", gate: "#1528: late-song Suno drift bars 74\u201382 + 2 section chroma-change flags." },
-    { id: "06", name: "Shadow Reaper", og: "../audio/suno-originals/boss6_shadow_reaper.mp3", gbc: "audio/06-shadow-reaper-sameboy16.mp3", len: "2:10", ch: "+4.04 dB", lead: "1.000", drums: "0.995 / 0.999", leaps: "1.3%", midi: "Synth + Keyboard + Bass + Drums", gate: "#1528: 1 section chroma-change flag (bar 69)." },
-    { id: "07", name: "Sun Golem", og: "../audio/suno-originals/boss7_sun_golem.mp3", gbc: "audio/07-sun-golem-sameboy16.mp3", len: "2:20", ch: "+6.30 dB", lead: "1.000", drums: "0.987 / 0.995", leaps: "4.3%", midi: "Synth + Keyboard + Brass + Bass + Drums", gate: "#1528: loudness-arc r 0.764 (lead and drums pass)." },
-    { id: "09", name: "Void Lord", og: "../audio/suno-originals/boss9_void_lord.mp3", gbc: "audio/09-void-lord-sameboy16.mp3", len: "2:03", ch: "+8.10 dB", lead: "1.000", drums: "0.988 / 1.000", leaps: "3.8%", midi: "Synth + Keyboard + Brass + Bass + Drums", gate: "#1528: 4 section chroma-change flags." },
-    { id: "10", name: "Hexa Dragmar", og: "../audio/suno-originals/boss10_hexa_dragmar.mp3", gbc: "audio/10-hexa-dragmar-sameboy16.mp3", len: "1:04", ch: "+3.81 dB", lead: "1.000", drums: "0.999 / 1.000", leaps: "1.5%", midi: "Synth + Keyboard + Guitar + Bass + Drums", gate: "#1528: 2 section chroma-change flags; loudness-arc r 0.985." },
-    { id: "\u25c6", name: "Riftwild Secret Dungeon", og: "../audio/suno-originals/riftwild_secret_dungeon.mp3", gbc: "audio/riftwild-secret-dungeon-sameboy16.mp3", len: "2:03", ch: "+4.08 dB", lead: "0.988", drums: "0.943 / 0.994", leaps: "5.9%", midi: "Synth + Keyboard + Bass + Drums", gate: "#1528: 2 short drift pockets (bars 39\u201341, 52\u201354)." }
-  ];
-  var a = document.getElementById("a");
-  var ti = 0, side = "og", wantPlay = false, pendingSeek = null, scrubbing = false, playAll = false;
-
-  var tb = document.getElementById("tracks"), tbody = document.querySelector("#tbl tbody");
-  T.forEach(function (t, i) {
-    var b = document.createElement("button");
-    b.id = "t-" + i;
-    b.innerHTML = t.id + " " + t.name + (t.cert ? "<small>certified v3</small>" : "<small>SameBoy 16-bit</small>");
-    b.addEventListener("click", function () { selectTrack(i, true); });
-    tb.appendChild(b);
-    var tr = document.createElement("tr"); tr.id = "r-" + i;
-    tr.innerHTML = "<td>" + t.id + " " + t.name + "</td><td>" + t.len + "</td><td>" + t.ch + "</td><td>" + t.lead + "</td><td>" + t.drums + "</td><td>" + t.leaps + "</td><td>0</td>";
-    tbody.appendChild(tr);
-  });
-
-  function fmt(t) { if (!isFinite(t)) t = 0; t = Math.max(0, t); var m = Math.floor(t / 60), s = Math.floor(t % 60); return m + ":" + (s < 10 ? "0" : "") + s; }
-  function srcFor(i, s) { return s === "og" ? T[i].og : T[i].gbc; }
-
-  function load(i, s, t, play) {
-    ti = i; side = s;
-    pendingSeek = t || 0; wantPlay = play;
-    a.src = srcFor(i, s);
-    a.load();
-    paint();
-  }
-  function applyPending() {
-    if (pendingSeek === null) return;
-    var t = pendingSeek; pendingSeek = null;
-    var d = a.duration;
-    if (isFinite(d) && d > 0) t = Math.min(t, Math.max(0, d - 0.25));
-    try { a.currentTime = t; } catch (e) {}
-    if (wantPlay) { var p = a.play(); if (p && p.catch) p.catch(function () {}); }
-  }
-  a.addEventListener("loadedmetadata", applyPending);
-  a.addEventListener("canplay", applyPending);
-
-  function paint() {
-    var t = T[ti];
-    T.forEach(function (_, i) {
-      document.getElementById("t-" + i).className = (i === ti ? "on" : "");
-      document.getElementById("r-" + i).className = (i === ti ? "cur" : "");
-    });
-    document.getElementById("v-og").className = (side === "og" ? "on" : "");
-    document.getElementById("v-gbc").className = (side === "gbc" ? "on" : "");
-    document.getElementById("all").className = (playAll ? "on" : "");
-    document.getElementById("now").textContent = (ti + 1) + " / " + T.length + " \u00b7 " + t.name + " \u00b7 " + (side === "og" ? "A \u00b7 Suno Original" : "B \u00b7 SameBoy 16-bit GBC");
-    document.getElementById("stats").innerHTML =
-      '<div class="stat"><b>' + t.len + '</b><span>GBC length</span></div>' +
-      '<div class="stat"><b>' + t.ch + '</b><span>lead over bass (CH2 &minus; CH3)</span></div>' +
-      '<div class="stat"><b>0 pops</b><span>DAC pop audit &middot; 0 SFX &middot; 0 clipping</span></div>' +
-      '<div class="stat"><b>Suno MIDI</b><span>' + t.midi + '</span></div>' +
-      '<div class="stat"><b>' + t.lead + '</b><span>lead fidelity</span></div>' +
-      '<div class="stat"><b>' + t.drums + '</b><span>drums F1 / class</span></div>' +
-      '<div class="stat"><b>' + t.leaps + '</b><span>lead leaps of a 5th or more</span></div>' +
-      '<div class="stat"><b>' + (t.cert ? "Certified" : "Best GBC") + '</b><span>' + (t.cert ? "Briar Crown v3 gold standard" : "SameBoy 16-bit, pop-free driver") + '</span></div>';
-    document.getElementById("gatenote").textContent = t.gate;
-    document.getElementById("play").innerHTML = a.paused ? "&#9654; Play" : "&#10074;&#10074; Pause";
-  }
-
-  function switchSide(s) {
-    if (s === side) return;
-    var t = a.currentTime || 0;
-    var playing = !a.paused || wantPlay;
-    a.pause();
-    load(ti, s, t, playing);
-  }
-  function selectTrack(i, play) {
-    i = (i + T.length) % T.length;
-    playAll = playAll && play;
-    a.pause();
-    load(i, side, 0, play);
-  }
-
-  document.getElementById("v-og").addEventListener("click", function () { switchSide("og"); });
-  document.getElementById("v-gbc").addEventListener("click", function () { switchSide("gbc"); });
-  document.getElementById("prev").addEventListener("click", function () { selectTrack(ti - 1, true); });
-  document.getElementById("next").addEventListener("click", function () { selectTrack(ti + 1, true); });
-  document.getElementById("all").addEventListener("click", function () {
-    if (playAll) { playAll = false; wantPlay = false; a.pause(); paint(); return; }
-    playAll = true;
-    a.pause();
-    load(0, side, 0, true);
-  });
-
-  document.getElementById("play").addEventListener("click", function () {
-    if (a.paused) { wantPlay = true; var p = a.play(); if (p && p.catch) p.catch(function () {}); }
-    else { wantPlay = false; a.pause(); }
-    paint();
-  });
-  function nudge(dt) { var d = a.duration || 0; a.currentTime = Math.max(0, Math.min(d ? d - 0.1 : 1e9, (a.currentTime || 0) + dt)); }
-  document.getElementById("back").addEventListener("click", function () { nudge(-10); });
-  document.getElementById("fwd").addEventListener("click", function () { nudge(10); });
-
-  var seek = document.getElementById("seek");
-  seek.addEventListener("input", function () { scrubbing = true; var d = a.duration || 0; document.getElementById("time").textContent = fmt(d * seek.value / 1000) + " / " + fmt(d); });
-  seek.addEventListener("change", function () { var d = a.duration || 0; if (d) a.currentTime = d * seek.value / 1000; scrubbing = false; });
-
-  function tick() {
-    var d = a.duration || 0;
-    if (!scrubbing) {
-      seek.value = d ? Math.round(1000 * (a.currentTime || 0) / d) : 0;
-      document.getElementById("time").textContent = fmt(a.currentTime) + " / " + fmt(d);
-    }
-    document.getElementById("play").innerHTML = a.paused ? "&#9654; Play" : "&#10074;&#10074; Pause";
-  }
-  a.addEventListener("timeupdate", tick);
-  a.addEventListener("play", paint);
-  a.addEventListener("pause", paint);
-  a.addEventListener("ended", function () {
-    if (playAll && ti < T.length - 1) { load(ti + 1, side, 0, true); return; }
-    if (playAll) playAll = false;
-    wantPlay = false; paint();
-  });
-  setInterval(tick, 500);
-
-  load(0, "og", 0, false);
-})();
+const $=id=>document.getElementById(id), audio=document.querySelector('audio')
+const modes=['source','tesla','mix'],buttons=Array.from($('versions').children)
+let song=Math.max(0,tracks.findIndex(t=>t.slug===location.hash.slice(1))),side=2,all=false,pending=null,serial=0
+const time=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')
+const hold=()=>pending??audio.currentTime
+const mark=(el,on)=>el.setAttribute('aria-pressed',String(on))
+tracks.forEach((t,i)=>{
+  const b=document.createElement('button')
+  b.innerHTML='<span class="number">'+t.id+'</span>'+t.title
+  b.onclick=()=>load(i,side,0,true)
+  $('songs').appendChild(b)
+})
+function update(){
+  let t=hold(),duration=audio.duration||tracks[song].seconds
+  $('seek').max=duration
+  $('seek').value=t
+  $('now').textContent=time(t)
+  $('end').textContent=time(duration)
+  $('bar').textContent='BAR '+Math.min(tracks[song].bars,1+Math.floor(t*tracks[song].bpm/240))
+  $('play').textContent=audio.paused?'Play':'Pause'
+  mark($('all'),all)
+  $('all').textContent=all?'Stop playlist':'Play all 10'
+}
+function seek(t){
+  t=Math.max(0,Math.min(t,(audio.duration||tracks[song].seconds)-.05))
+  if(audio.readyState<1)pending=t
+  else{pending=null;audio.currentTime=t}
+  update()
+}
+function start(){
+  const id=serial
+  audio.play().catch(e=>{if(id===serial&&e.name!=='AbortError')$('status').textContent='Playback paused. Tap Play to retry.'})
+}
+function load(i,v,t,play){
+  serial++
+  song=(i+tracks.length)%tracks.length
+  side=v
+  const item=tracks[song],base='mix-20261220/'+item.slug+'-'
+  document.querySelector('h1').textContent=item.title
+  $('meta').textContent=item.bpm+' BPM · '+item.bars+' BARS'
+  Array.from($('songs').children).forEach((b,k)=>mark(b,k===song))
+  buttons.forEach((b,k)=>mark(b,k===side))
+  $('status').textContent=buttons[v].textContent+' · '+item.title+' · '+(song+1)+' of 10'
+  $('metrics').textContent='Lead over bass '+item.margin+' dB. Loudness correlation went from '+item.before+' to '+item.after+'.'
+  $('flags').textContent=item.result
+  $('low').hidden=item.slug==='riftwild_den'
+  $('low').href=base+'low.mp3'
+  pending=t
+  audio.src=base+modes[side]+'.mp3'
+  $('mp3').href=audio.src
+  audio.load()
+  if(play)start()
+  update()
+}
+buttons.forEach((b,i)=>b.onclick=()=>{if(i!==side)load(song,i,hold(),!audio.paused)})
+audio.onloadedmetadata=()=>{if(pending!==null)seek(pending)}
+audio.ontimeupdate=audio.onplay=audio.onpause=update
+audio.onended=()=>{if(all&&song+1<tracks.length)load(song+1,side,0,true);else{all=false;update()}}
+audio.onerror=()=>{$('status').textContent='Audio unavailable. Try another version or reload the page.'}
+$('seek').oninput=e=>seek(+e.target.value)
+$('play').onclick=()=>audio.paused?start():audio.pause()
+$('prev').onclick=()=>load(song-1,side,0,true)
+$('next').onclick=()=>load(song+1,side,0,true)
+$('back').onclick=()=>seek(hold()-10)
+$('fwd').onclick=()=>seek(hold()+10)
+$('all').onclick=()=>{all=!all;if(all)load(0,side,0,true);else{audio.pause();update()}}
+$('jump').onclick=()=>load(tracks.findIndex(t=>t.slug==='sun_golem'),2,94,true)
+document.onkeydown=e=>{if(/^[123]$/.test(e.key))buttons[+e.key-1].click()}
+load(song,side,0,false)
 </script>
-</body>
-</html>
+</body></html>
