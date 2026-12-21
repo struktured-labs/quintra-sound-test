@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Quintra · GBC sound test</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{background:#0d1119;color:#eef3fc;font:17px system-ui;margin:0}
+main{max-width:1080px;margin:auto;padding:18px}
+header,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{margin-bottom:18px}strong,small,output,.number{font:600 14px ui-monospace,monospace;letter-spacing:.04em}
+strong,.number{color:#8cedc0}strong{letter-spacing:.15em}
+a{color:#abd1ff;text-underline-offset:4px}
+button{cursor:pointer;color:inherit;background:#1b2331;border:1px solid #38475d;border-radius:12px;min-height:60px;padding:10px;font:600 18px system-ui}
+button:hover,button:focus-visible{border-color:#95edcc}
+#songs,#versions,#controls{display:grid;gap:9px}
+#songs{grid-template-columns:repeat(5,1fr)}
+#songs button{text-align:left;padding:10px 13px;line-height:1.25}
+.number{display:block;margin-bottom:5px}
+#songs [aria-pressed=true]{border-color:#86edc0;background:#193c35}
+section{margin:16px 0;background:#141c29;padding:20px;border-radius:16px;border:1px solid #303d53}
+h1{font-size:clamp(28px,4vw,40px);letter-spacing:-.035em;margin:0}
+small,output,summary{color:#b6c5d9}
+#versions{grid-template-columns:repeat(3,1fr);margin:16px 0 10px}
+#versions button{font-size:21px;min-height:68px}
+#versions [aria-pressed=true],#play{background:#8cedc0;border-color:#8cedc0;color:#0b3025}
+#versions button:first-child[aria-pressed=true]{background:#d5b7ff;border-color:#d5b7ff}
+#versions button:nth-child(2)[aria-pressed=true]{background:#acccff;border-color:#acccff}
+#controls{grid-template-columns:1fr 1fr 2fr 1fr 1fr;margin:10px 0 16px}
+#seek{accent-color:#8cedc0;width:100%;height:36px;margin:0}
+#play{background:#eaf1fd;border-color:#eaf1fd}
+#all[aria-pressed=true]{background:#78aaff;color:#0d1119}
+#jump{color:#8cedc0}
+#status{font-size:15px;min-height:1.5em;color:#c4d3e8}
+details,p,footer{font-size:16px;line-height:1.5;color:#b6c5d9}
+summary{cursor:pointer;padding:12px 0}
+footer{margin:16px 0}
+@media(max-width:760px){#songs{grid-template-columns:repeat(2,1fr)}#songs button{min-height:50px;font-size:15px;padding:8px}.number{display:inline;margin-right:6px}main{padding:10px}section{padding:12px}#versions button,#controls button{font-size:15px;padding:5px}#versions,#controls,#songs{gap:5px}#controls{grid-template-columns:1fr 1fr 1.5fr 1fr 1fr}.row{gap:8px}.actions button{flex:auto;font-size:15px}}
+</style></head>
+<body><main>
+<header><strong>▂▆▄█ &nbsp;QUINTRA / GBC</strong><a href="../suno-originals.html">Full catalog</a></header>
+<nav id="songs" aria-label="Choose a song"></nav>
+<section>
+<div class="row"><h1></h1><small id="meta"></small></div>
+<div id="versions" aria-label="Compare recordings"><button>Suno original</button><button>Previous GBC</button><button>Revised GBC</button></div>
+<input type="range" id="seek" aria-label="Seek" min="0" max="1" value="0" step=".01">
+<div class="row"><output id="now">0:00</output><output id="bar"></output><output id="end"></output></div>
+<div id="controls"><button id="prev">Prev</button><button id="back">−10s</button><button id="play">Play</button><button id="fwd">+10s</button><button id="next">Next</button></div>
+<div class="row actions"><button id="all" aria-pressed="false">Play all 10</button><button id="jump">Sun Golem phrase · 1:34</button><a id="low">Low HP ↗</a></div>
+<audio preload="auto"></audio>
+</section>
+<div id="status" role="status"></div>
+<p>Switch versions at the same point in the song. The Suno reference starts at the fitted downbeat. Both GBC mixes come from SameBoy’s 16-bit output. Playback levels are matched across the three versions.</p>
+<details><summary>Arrangement and test results</summary>
+<p>The revised mix softens competing pulse attacks, narrows high vibrato and adjusts harmony and bar volume. Listen for the falling line in Sun Golem that the previous mix held on one pitch.</p>
+<p id="metrics"></p><p id="flags"></p>
+<p>The full cartridge check compares timing, notes, drums, loudness and harmonic changes against the source. The loudness correlation here uses the SameBoy captures. A correlation of 1 means both recordings follow the same volume contour.</p>
+</details>
+<footer><a href="previous.html">December 19 player</a><a href="../">All sound tests</a><a id="mp3">Open selected MP3</a></footer>
+</main>
+<script src="mix-20261220/tracks.js"></script>
+<script>
+const $=id=>document.getElementById(id), audio=document.querySelector('audio')
+const modes=['source','tesla','mix'],buttons=Array.from($('versions').children)
+let song=Math.max(0,tracks.findIndex(t=>t.slug===location.hash.slice(1))),side=2,all=false,pending=null,serial=0
+const time=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')
+const hold=()=>pending??audio.currentTime
+const mark=(el,on)=>el.setAttribute('aria-pressed',String(on))
+tracks.forEach((t,i)=>{
+  const b=document.createElement('button')
+  b.innerHTML='<span class="number">'+t.id+'</span>'+t.title
+  b.onclick=()=>load(i,side,0,true)
+  $('songs').appendChild(b)
+})
+function update(){
+  let t=hold(),duration=audio.duration||tracks[song].seconds
+  $('seek').max=duration
+  $('seek').value=t
+  $('now').textContent=time(t)
+  $('end').textContent=time(duration)
+  $('bar').textContent='BAR '+Math.min(tracks[song].bars,1+Math.floor(t*tracks[song].bpm/240))
+  $('play').textContent=audio.paused?'Play':'Pause'
+  mark($('all'),all)
+  $('all').textContent=all?'Stop playlist':'Play all 10'
+}
+function seek(t){
+  t=Math.max(0,Math.min(t,(audio.duration||tracks[song].seconds)-.05))
+  if(audio.readyState<1)pending=t
+  else{pending=null;audio.currentTime=t}
+  update()
+}
+function start(){
+  const id=serial
+  audio.play().catch(e=>{if(id===serial&&e.name!=='AbortError')$('status').textContent='Playback paused. Tap Play to retry.'})
+}
+function load(i,v,t,play){
+  serial++
+  song=(i+tracks.length)%tracks.length
+  side=v
+  const item=tracks[song],base='mix-20261220/'+item.slug+'-'
+  document.querySelector('h1').textContent=item.title
+  $('meta').textContent=item.bpm+' BPM · '+item.bars+' BARS'
+  Array.from($('songs').children).forEach((b,k)=>mark(b,k===song))
+  buttons.forEach((b,k)=>mark(b,k===side))
+  $('status').textContent=buttons[v].textContent+' · '+item.title+' · '+(song+1)+' of 10'
+  $('metrics').textContent='Lead over bass '+item.margin+' dB. Loudness correlation went from '+item.before+' to '+item.after+'.'
+  $('flags').textContent=item.result
+  $('low').hidden=item.slug==='riftwild_den'
+  $('low').href=base+'low.mp3'
+  pending=t
+  audio.src=base+modes[side]+'.mp3'
+  $('mp3').href=audio.src
+  audio.load()
+  if(play)start()
+  update()
+}
+buttons.forEach((b,i)=>b.onclick=()=>{if(i!==side)load(song,i,hold(),!audio.paused)})
+audio.onloadedmetadata=()=>{if(pending!==null)seek(pending)}
+audio.ontimeupdate=audio.onplay=audio.onpause=update
+audio.onended=()=>{if(all&&song+1<tracks.length)load(song+1,side,0,true);else{all=false;update()}}
+audio.onerror=()=>{$('status').textContent='Audio unavailable. Try another version or reload the page.'}
+$('seek').oninput=e=>seek(+e.target.value)
+$('play').onclick=()=>audio.paused?start():audio.pause()
+$('prev').onclick=()=>load(song-1,side,0,true)
+$('next').onclick=()=>load(song+1,side,0,true)
+$('back').onclick=()=>seek(hold()-10)
+$('fwd').onclick=()=>seek(hold()+10)
+$('all').onclick=()=>{all=!all;if(all)load(0,side,0,true);else{audio.pause();update()}}
+$('jump').onclick=()=>load(tracks.findIndex(t=>t.slug==='sun_golem'),2,94,true)
+document.onkeydown=e=>{if(/^[123]$/.test(e.key))buttons[+e.key-1].click()}
+load(song,side,0,false)
+</script>
+</body></html>
