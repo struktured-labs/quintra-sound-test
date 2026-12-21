@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Quintra · GBC sound test</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{background:#0d1119;color:#eef3fc;font:17px system-ui;margin:0}
+main{max-width:1080px;margin:auto;padding:18px}
+header,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{margin-bottom:18px}strong,small,output,.number{font:600 14px ui-monospace,monospace;letter-spacing:.04em}
+strong,.number{color:#8cedc0}strong{letter-spacing:.15em}
+a{color:#abd1ff;text-underline-offset:4px}
+button{cursor:pointer;color:inherit;background:#1b2331;border:1px solid #38475d;border-radius:12px;min-height:60px;padding:10px;font:600 18px system-ui}
+button:hover,button:focus-visible{border-color:#95edcc}
+#songs,#versions,#controls{display:grid;gap:9px}
+#songs{grid-template-columns:repeat(5,1fr)}
+#songs button{text-align:left;padding:10px 13px;line-height:1.25}
+.number{display:block;margin-bottom:5px}
+#songs [aria-pressed=true]{border-color:#86edc0;background:#193c35}
+section{margin:16px 0;background:#141c29;padding:20px;border-radius:16px;border:1px solid #303d53}
+h1{font-size:clamp(28px,4vw,40px);letter-spacing:-.035em;margin:0}
+small,output,summary{color:#b6c5d9}
+#versions{grid-template-columns:repeat(3,1fr);margin:16px 0 10px}
+#versions button{font-size:21px;min-height:68px}
+#versions [aria-pressed=true],#play{background:#8cedc0;border-color:#8cedc0;color:#0b3025}
+#versions button:first-child[aria-pressed=true]{background:#d5b7ff;border-color:#d5b7ff}
+#versions button:nth-child(2)[aria-pressed=true]{background:#acccff;border-color:#acccff}
+#controls{grid-template-columns:1fr 1fr 2fr 1fr 1fr;margin:10px 0 16px}
+#seek{accent-color:#8cedc0;width:100%;height:36px;margin:0}
+#play{background:#eaf1fd;border-color:#eaf1fd}
+#all[aria-pressed=true]{background:#78aaff;color:#0d1119}
+#jump{color:#8cedc0}
+#status{font-size:15px;min-height:1.5em;color:#c4d3e8}
+details,p,footer{font-size:16px;line-height:1.5;color:#b6c5d9}
+summary{cursor:pointer;padding:12px 0}
+footer{margin:16px 0}
+@media(max-width:760px){#songs{grid-template-columns:repeat(2,1fr)}#songs button{min-height:50px;font-size:15px;padding:8px}.number{display:inline;margin-right:6px}main{padding:10px}section{padding:12px}#versions button,#controls button{font-size:15px;padding:5px}#versions,#controls,#songs{gap:5px}#controls{grid-template-columns:1fr 1fr 1.5fr 1fr 1fr}.row{gap:8px}.actions button{flex:auto;font-size:15px}}
+#versions{grid-template-columns:repeat(4,minmax(0,1fr))}
+#versions button{font-size:18px;min-width:0}
+#versions button:last-child[aria-pressed=true]{background:#ffbf85}
+#versions button:disabled{opacity:.45;cursor:default}
+#loop[aria-pressed=true]{background:#b9d2ff;color:#101724}
+.actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#cues{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}
+#cues button{font-size:16px;color:#8cedc0;min-height:48px}
+#sharebox{width:100%;padding:10px;font:16px system-ui}
+#status{margin:8px 0}
+@media(max-width:760px){
+  #versions{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #versions button{font-size:16px;min-height:50px}
+  #controls button,.actions button{min-width:0;padding:4px;font-size:14px}
+  #cues button{flex:auto}
+}
+#review button{margin:4px;font-size:16px;min-height:46px}
+</style></head>
+<body><main>
+<header><strong>▂▆▄█ &nbsp;QUINTRA / GBC</strong><a href="../suno-originals.html">Full catalog</a></header>
+<nav id="songs" aria-label="Choose a song"></nav>
+<section>
+<div class="row"><h1></h1><small id="meta"></small></div>
+<div id="versions" aria-label="Compare recordings"><button>Suno original</button><button>Previous GBC</button><button>Latest GBC</button><button>Low HP</button></div>
+<input type="range" id="seek" aria-label="Seek" min="0" max="1" value="0" step=".01">
+<div class="row"><output id="now">0:00</output><output id="bar"></output><output id="end"></output></div>
+<div id="controls"><button id="prev">Prev</button><button id="back">−5s</button><button id="play">Play</button><button id="fwd">+5s</button><button id="next">Next</button></div>
+<div class="actions"><button id="all" aria-pressed="false">Play all 10</button><button id="loop" aria-pressed="false">Loop 4 bars</button><button id="share">Copy time link</button></div>
+<div id="status" role="status"></div>
+<input id="sharebox" aria-label="Link to this moment" hidden readonly>
+<audio preload="auto"></audio>
+</section>
+<div id="cues"></div>
+<p>Compare the same phrase across mixes. Low HP follows the music at the faster boss tempo. Press 1–4 to switch versions, or use the ±5s buttons to skip five seconds.</p>
+<p><a href="softer-v1/demo.mp3">48-second comparison</a> · Previous then softer, in eight-second pairs for Void Lord, Kilnback and Sun Golem.</p>
+<details><summary>Arrangement and test results</summary>
+<p id="metrics"></p><p id="flags"></p>
+<div id="review"></div>
+<p>We used SameBoy to capture the music-only ROM, then matched listening levels. Volume correlation compares each recording’s bar-by-bar loudness with Suno. Attack flags mark unusually strong hits relative to nearby attacks and the source. They are listening cues, not a quality score.</p>
+<p>The separate cartridge check tests note timing, drums, length, loudness and harmony in PyBoy. The earlier mixes and their results are still available below.</p>
+</details>
+<footer><a href="first-revision.html">First revision</a><a href="previous.html">December 19 player</a><a href="../">All sound tests</a><a id="mp3">Open selected MP3</a></footer>
+</main>
+<script src="softer-v1/tracks.js"></script>
+<script>
+const $=id=>document.getElementById(id),audio=document.querySelector('audio')
+const buttons=Array.from($('versions').children), modes=['source','previous','latest','low']
+let song=0, side=2, all=false, pending=null, serial=0, loopBar=null
+const item=()=>tracks[song]
+const time=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')
+const hold=()=>pending??audio.currentTime
+const mark=(el,on)=>el.setAttribute('aria-pressed',String(on))
+const barLength=(i=song,v=side)=>(v===3?tracks[i].low:tracks[i].seconds)/tracks[i].bars
+const duration=()=>Number.isFinite(audio.duration)?audio.duration:barLength()*item().bars
+const label=()=>buttons[side].textContent+' · '+item().title+' · '+(song+1)+' of '+tracks.length
+tracks.forEach((t,i)=>{
+  const b=document.createElement('button')
+  b.innerHTML='<span class="number">'+t.id+'</span>'+t.title
+  b.onclick=()=>load(i,side,0,true)
+  $('songs').appendChild(b)
+})
+function update(){
+  const t=hold(),d=duration(),bar=Math.min(item().bars,1+Math.floor(t/barLength()))
+  $('seek').max=d
+  $('seek').value=t
+  $('now').textContent=time(t)
+  $('end').textContent=time(d)
+  $('bar').textContent='BAR '+bar+(loopBar===null?'':' · LOOP '+(loopBar+1)+'–'+(loopBar+4))
+  $('play').textContent=audio.paused?'Play':'Pause'
+  mark($('all'),all)
+  mark($('loop'),loopBar!==null)
+  $('loop').textContent=loopBar===null?'Loop 4 bars':'End loop'
+  $('all').textContent=all?'Stop playlist':'Play all 10'
+}
+function seek(t,relocate=true){
+  t=Math.max(0,Math.min(t,duration()-.05))
+  if(relocate&&loopBar!==null)loopBar=Math.min(item().bars-4,Math.floor(t/barLength()))
+  if(audio.readyState<1)pending=t
+  else{pending=null;audio.currentTime=t}
+  update()
+}
+function start(){
+  const id=serial
+  audio.play().catch(e=>{if(id===serial&&e.name!=='AbortError')$('status').textContent='Playback paused. Tap Play to retry.'})
+}
+function load(i,v,t,play,keepLoop=false){
+  serial++
+  if(!keepLoop)loopBar=null
+  song=(i+tracks.length)%tracks.length
+  const x=item()
+  side=(v===3&&!x.low)||(v===1&&!x.changed)?2:v
+  const old='mix-20261220/'+x.slug, fresh='softer-v1/'+x.slug
+  const files=[old+'-source',old+'-mix',(x.changed?fresh:old)+'-mix',fresh+'-low']
+  document.querySelector('h1').textContent=x.title
+  $('meta').textContent=(side===3?(240/barLength()).toFixed(1):x.bpm)+' BPM · '+x.bars+' BARS'
+  Array.from($('songs').children).forEach((b,k)=>mark(b,k===song))
+  buttons[1].disabled=!x.changed
+  buttons[1].textContent=x.changed?'Previous GBC':'Same mix'
+  buttons[2].textContent=x.changed?'Softer GBC':'Current GBC'
+  buttons[3].disabled=!x.low
+  buttons[3].textContent=x.low?'Low HP':'No low HP'
+  buttons.forEach((b,k)=>mark(b,k===side))
+  $('sharebox').hidden=true
+  $('status').textContent=label()
+  $('metrics').textContent='Lead over bass '+x.margin+' dB. '+(x.changed?
+    'Volume correlation '+x.before+' → '+x.after+'. Attack flags '+x.flags[0]+' → '+x.flags[1]+'.':
+    'The normal arrangement is unchanged. Volume correlation '+x.after+'.')
+  $('flags').textContent=x.result
+  $('cues').replaceChildren()
+  for(const [sec,name] of x.cues){
+    const b=document.createElement('button')
+    b.textContent=name+' · '+time(sec*barLength()/barLength(song,2))
+    b.onclick=()=>{seek(sec*barLength()/barLength(song,2));start()}
+    $('cues').appendChild(b)
+  }
+  $('review').replaceChildren()
+  if(x.review.length){
+    $('review').append('Loop a flagged passage ')
+    for(const [bar,name] of x.review){
+      const b=document.createElement('button')
+      b.textContent=name+' · '+time(bar*barLength())
+      b.onclick=()=>{
+        loopBar=Math.min(x.bars-4,Math.max(0,bar-2))
+        seek(loopBar*barLength(),false)
+        start()
+      }
+      $('review').appendChild(b)
+    }
+  }
+  pending=t
+  audio.src=files[side]+'.mp3'
+  $('mp3').href=audio.src
+  audio.load()
+  if(play)start()
+  update()
+}
+buttons.forEach((b,i)=>b.onclick=()=>{
+  if(i!==side)load(song,i,hold()*barLength(song,i)/barLength(),!audio.paused,true)
+})
+audio.onloadedmetadata=()=>{if(pending!==null)seek(pending,false)}
+audio.ontimeupdate=audio.onplay=audio.onpause=update
+audio.onended=()=>{
+  if(loopBar!==null){seek(loopBar*barLength(),false);start()}
+  else if(all&&song+1<tracks.length)load(song+1,side,0,true)
+  else{all=false;update()}
+}
+audio.onerror=()=>{$('status').textContent='Audio unavailable. Try another version or reload the page.'}
+$('seek').oninput=e=>seek(+e.target.value)
+$('play').onclick=()=>audio.paused?start():audio.pause()
+$('prev').onclick=()=>load(song-1,side,0,true)
+$('next').onclick=()=>load(song+1,side,0,true)
+$('back').onclick=()=>seek(hold()-5)
+$('fwd').onclick=()=>seek(hold()+5)
+$('all').onclick=()=>{all=!all;if(all)load(0,side,0,true);else{audio.pause();update()}}
+$('loop').onclick=()=>{
+  if(loopBar===null){
+    loopBar=Math.min(item().bars-4,Math.floor(hold()/barLength()))
+    seek(loopBar*barLength(),false)
+    start()
+  }else{loopBar=null;update()}
+}
+setInterval(()=>{
+  if(loopBar!==null&&!audio.paused&&!audio.seeking&&pending===null&&audio.currentTime>=(loopBar+4)*barLength())seek(loopBar*barLength(),false)
+},25)
+$('share').onclick=async()=>{
+  const url=new URL(location.href)
+  url.hash=item().slug+'@'+hold().toFixed(2)+'@'+modes[side]
+  const id=serial
+  try{await navigator.clipboard.writeText(url.href);if(id===serial)$('status').textContent='Link copied · '+label()}
+  catch{
+    if(id!==serial)return
+    $('sharebox').hidden=false
+    $('sharebox').value=url.href
+    $('sharebox').select()
+    $('status').textContent='Copy the selected link below.'
+  }
+}
+document.onkeydown=e=>{
+  if(e.target===$('sharebox')||e.metaKey||e.ctrlKey||e.altKey)return
+  if(/^[1234]$/.test(e.key))buttons[+e.key-1].click()
+}
+function fromLink(){
+  const [slug,seconds,mode]=location.hash.slice(1).split('@')
+  const i=Math.max(0,tracks.findIndex(t=>t.slug===slug))
+  const v=modes.indexOf(mode)
+  all=false
+  load(i,v<0?2:v,Number.isFinite(+seconds)?Math.max(0,+seconds):0,false)
+}
+window.onhashchange=fromLink
+fromLink()
+</script>
+</body></html>
