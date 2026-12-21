@@ -71,7 +71,7 @@ footer{margin:16px 0}
 </section>
 <div id="cues"></div>
 <p>Compare the same phrase across mixes. Low HP follows the music at the faster boss tempo. Press 1–4 to switch versions, or use the ±5s buttons to skip five seconds.</p>
-<p><a href="arp-v1/run.mp3">Shadow Reaper at 0:56</a> · Hear the same eight seconds from Suno, the previous GBC mix and the new arpeggio.</p>
+<p><a href="touch-v1/run.mp3">Shadow Reaper at 0:56</a> · Hear the same eight seconds from Suno, the first arpeggio mix and the revised phrasing.</p>
 <p><a href="softer-v1/demo.mp3">48-second comparison</a> · Previous then softer, in eight-second pairs for Void Lord, Kilnback and Sun Golem.</p>
 <details><summary>Arrangement and test results</summary>
 <p id="metrics"></p><p id="flags"></p>
@@ -79,9 +79,9 @@ footer{margin:16px 0}
 <p>We used SameBoy to capture the music-only ROM, then matched listening levels. Volume correlation compares each recording’s bar-by-bar loudness with Suno. Attack flags mark unusually strong hits relative to nearby attacks and the source. They are listening cues, not a quality score.</p>
 <p>The separate cartridge check tests note timing, drums, length, loudness and harmony in PyBoy. The earlier mixes and their results are still available below.</p>
 </details>
-<footer><a href="softer.html">Softer mixes</a><a href="first-revision.html">First revision</a><a href="previous.html">December 19 player</a><a href="../">All sound tests</a><a id="mp3">Open selected MP3</a></footer>
+<footer><a href="arpeggio.html#shadow_reaper@56@latest">First arpeggio mix</a><a href="softer.html">Softer mixes</a><a href="first-revision.html">First revision</a><a href="previous.html">December 19 player</a><a href="../">All sound tests</a><a id="mp3">Open selected MP3</a></footer>
 </main>
-<script src="arp-v1/tracks.js"></script>
+<script src="touch-v1/tracks.js"></script>
 <script>
 const $=id=>document.getElementById(id),audio=document.querySelector('audio')
 const buttons=Array.from($('versions').children), modes=['source','previous','latest','low']
@@ -130,14 +130,14 @@ function load(i,v,t,play,keepLoop=false){
   const x=item()
   side=(v===3&&!x.low)||(v===1&&!x.changed)?2:v
   const old='mix-20261220/'+x.slug, arp=x.slug==='shadow_reaper'
-  const prior=arp?'softer-v1/'+x.slug:old, fresh=(arp?'arp-v1/':'softer-v1/')+x.slug
+  const prior=arp?'arp-v1/'+x.slug:old, fresh=(arp?'touch-v1/':'softer-v1/')+x.slug
   const files=[old+'-source',prior+'-mix',(x.changed?fresh:old)+'-mix',fresh+'-low']
   document.querySelector('h1').textContent=x.title
   $('meta').textContent=(side===3?(240/barLength()).toFixed(1):x.bpm)+' BPM · '+x.bars+' BARS'
   Array.from($('songs').children).forEach((b,k)=>mark(b,k===song))
   buttons[1].disabled=!x.changed
   buttons[1].textContent=x.changed?'Previous GBC':'Same mix'
-  buttons[2].textContent=arp?'Arpeggio GBC':x.changed?'Softer GBC':'Current GBC'
+  buttons[2].textContent=arp?'New phrasing':x.changed?'Softer GBC':'Current GBC'
   buttons[3].disabled=!x.low
   buttons[3].textContent=x.low?'Low HP':'No low HP'
   buttons.forEach((b,k)=>mark(b,k===side))
