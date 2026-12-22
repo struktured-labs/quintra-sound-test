@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#0d1016">
 <title>Quintra • Soundtrack</title>
-<link rel="stylesheet" href="player.css?v=8">
+<link rel="stylesheet" href="player.css?v=9">
 <header><a href="./" class="brand"><svg viewBox="0 0 28 24" width="30" fill="currentColor" aria-hidden="true"><path d="M0 9h4v7H0zM6 4h4v16H6zM12 0h4v24h-4zM18 6h4v12h-4zM24 9h4v7h-4z"/></svg> QUINTRA</a><span>Soundtrack</span><nav><a href="suno-originals.html">Suno archive</a><a href="archive.html">Early mixes</a></nav></header>
 <main>
 <section id="player" aria-label="Player">
@@ -21,6 +21,7 @@
 <button id="next" aria-label="Next track"><svg viewBox="0 0 24 24"><path d="M17 4h3v16h-3zM4 4l13 8-13 8z"/></svg></button>
 <button id="eight" title="Loop eight seconds from here" aria-label="Loop eight seconds from here" aria-pressed="false">8s ↻</button>
 </div>
+<button id="full" hidden></button>
 <div id="cues" aria-label="Jump to passage"></div>
 <details id="notes"><summary>Listening notes</summary><p id="note"></p></details>
 <div class="links"><button id="copy">Copy timed link</button><a id="download" download>Download MP3 ↓</a></div>
@@ -28,9 +29,11 @@
 </section>
 <section id="library" aria-label="Track list">
 <div class="line"><h2>Track list <small id="count"></small></h2><input id="search" type="search" aria-label="Find a track" placeholder="Find a track"></div>
+<div id="collections" aria-label="Playlists"></div>
 <div id="filters"></div>
+<p id="about" hidden></p>
 <div id="list"></div>
 </section>
 </main>
-<script src="player.js?v=8" defer></script>
+<script src="player.js?v=9" defer></script>
 </html>

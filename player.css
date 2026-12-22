@@ -67,3 +67,11 @@ summary{cursor:pointer;font-weight:600}
 summary:hover{color:var(--mint)}
 details p{margin:6px 0}
 @media(min-width:721px) and (min-height:611px){#player{max-height:calc(100vh - 32px);overflow:auto;scrollbar-width:thin}}
+#collections{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:16px 0 10px}
+#collections button{padding:12px 4px;border:1px solid #374252;background:#1b2330;border-radius:9px;font-size:14px;font-weight:650}
+#collections button[aria-pressed=true]{background:#25403a;border-color:var(--mint)}
+#collections button:not(:first-child)::before{content:'▶︎';font-size:10px;margin-right:7px;color:var(--mint)}
+#about{font-size:14px;color:var(--dim);line-height:1.5}
+#filters[hidden]{display:none}
+#full{width:100%;font-size:14px;color:var(--mint);padding:10px 0}
+@media(max-width:430px){#collections button{font-size:12px}#collections button:not(:first-child)::before{margin-right:3px}}

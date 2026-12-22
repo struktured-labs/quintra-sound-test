@@ -5,7 +5,20 @@ const canvas = document.querySelector('canvas')
 const clock = t => Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')
 const names = {latest:'GBC',suno:'Suno',warm:'Warm',low:'Low HP',warm_low:'Warm HP'}
 const pad = i => String(i).padStart(2,'0')
-let album,track,version,pending,repeat=false,passage=null,category='All',queue=[],seq=0
+let library,clips,album,track,version,pending,repeat=false,passage=null,category='All',queue=[],seq=0
+const playlists={all:'Full tracks',arp:'Arpeggio Highlights',hook:'Catchy Tunes',review:'Gap Review'}
+function collection(key){
+  album=key==='all'?library:clips.filter(x=>x.group===key)
+  category='All'
+  $('search').value=''
+  $('filters').hidden=key!=='all'
+  for(const item of $('filters').children)pressed(item,item.textContent==='All')
+  for(const item of $('collections').children)pressed(item,item.dataset.key===key)
+  $('about').hidden=key==='all'
+  $('about').textContent=key==='review'?'Compare the drums and melody with Suno. Open Listening notes for each passage.':
+    'Short excerpts · '+clock(album.reduce((t,x)=>t+x.versions.latest.sec,0))+' · Plays in order'
+  showList()
+}
 const current = () => pending ?? audio.currentTime
 const recording = () => track.versions[version]
 const speed = v => v.endsWith('low') ? .875 : 1
@@ -52,9 +65,10 @@ function showList(){
   if(!queue.length)$('list').textContent='No matching tracks'
 }
 function subtitle(x){
+  if(x.parent)return (x.label||playlists[x.group])+' · '+clock(x.start)
   if(x.id==='hexa_dragmar')return 'The Last Testament · Take 2'
   if(x.id==='mire_sovereign')return 'New arrangement · Boss 05'
-  if(x.group==='Bosses')return 'Boss '+pad(album.indexOf(x)+1)+' · '+x.art.replaceAll('_',' ').replace(/\b\w/g,c=>c.toUpperCase())
+  if(x.group==='Bosses')return 'Boss '+pad(library.indexOf(x)+1)+' · '+x.art.replaceAll('_',' ').replace(/\b\w/g,c=>c.toUpperCase())
   return {Stages:'Stage',World:'World & cues',Minibosses:'Miniboss'}[x.group]
 }
 function start(){
@@ -82,14 +96,21 @@ function select(x,v,t,play,keep=false){
   const {sec,url}=recording()
   pending=Math.min(Math.max(0,t),sec-.05)
   setLoop(repeat,keep?passage:null)
-  if(!keep)$('notes').open=false
+  if(!keep)$('notes').open=x.group==='review'
   if('mediaSession' in navigator&&window.MediaMetadata){
     navigator.mediaSession.metadata=new MediaMetadata({title:x.name,artist:'Quintra · '+names[version],album:'Quintra',artwork:[{src:'art/'+x.art+'.png'}]})
     navigator.mediaSession.setActionHandler('previoustrack',()=>advance(-1))
     navigator.mediaSession.setActionHandler('nexttrack',()=>advance(1))
   }
   $('art').src='art/'+x.art+'.png'
-  $('tag').textContent=pad(album.indexOf(x)+1)+' / '+album.length
+  $('tag').textContent=x.parent?pad(album.indexOf(x)+1)+' / '+pad(album.length):pad(library.indexOf(x)+1)+' / '+library.length
+  $('full').hidden=!x.parent
+  $('full').textContent='Open full track at '+clock((x.start||0)*speed(version))+' ↗︎'
+  $('full').onclick=()=>{
+    const at=x.start*speed(version)+current()
+    collection('all')
+    select(library.find(y=>y.id===x.parent),version,at,!audio.paused)
+  }
   $('detail').textContent=subtitle(x)
   $('title').textContent=x.name
   document.title=x.name+' • Quintra'
@@ -125,15 +146,32 @@ function advance(dir){
 }
 function route(){
   const [id,t,v]=location.hash.slice(1).split('@')
-  select(album.find(x=>x.id===id)||album[4],v==='source'?'suno':v==='previous'?'warm':v,Number(t)||0,false)
+  const clip=clips.find(x=>x.id===id)
+  const key=clip?.group||(['arp','hook','review'].includes(id)?id:'all')
+  collection(key)
+  select(clip||album.find(x=>x.id===id)||album[key==='all'?4:0],v==='source'?'suno':v==='previous'?'warm':v,Number(t)||0,false)
 }
 function icon(){
   $('play').setAttribute('aria-label',audio.paused?'Play':'Pause')
   $('play').querySelector('path').setAttribute('d',audio.paused?'M6 3l15 9-15 9z':'M5 4h5v16H5zM14 4h5v16h-5z')
 }
 async function init(){
-  const response=await fetch('album.json?v=8')
-  album=await response.json()
+  library=await (await fetch('album.json?v=9')).json()
+  album=library
+  clips=await (await fetch('highlights.json?v=9')).json()
+  for(const [key,label] of Object.entries(playlists)){
+    const b=button(label,()=>{
+      if(key==='all'){
+        if(track.parent)$('full').click()
+        else collection('all')
+        return
+      }
+      collection(key)
+      select(album[0],version,0,true)
+    })
+    b.dataset.key=key
+    $('collections').append(b)
+  }
   for(const g of new Set(['All',...album.map(x=>x.group)])){
     const b=button(g,()=>{
       category=g
@@ -173,7 +211,7 @@ async function init(){
   window.onresize=paint
   window.onhashchange=route
   document.onkeydown=e=>{
-    if(e.target.matches('input,button,a')||e.metaKey||e.ctrlKey||e.altKey)return
+    if(e.target.matches('input,button,a,summary')||e.metaKey||e.ctrlKey||e.altKey)return
     if(e.code==='Space'){e.preventDefault();$('play').click()}
     if(['ArrowLeft','ArrowRight'].includes(e.key)){setLoop(repeat);seek(current()+(e.key==='ArrowRight'?5:-5))}
   }
