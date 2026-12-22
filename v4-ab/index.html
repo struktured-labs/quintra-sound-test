@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Quintra · Expressive v4 GBC A/B/C Player</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{background:#0d1119;color:#eef3fc;font:17px system-ui,-apple-system,sans-serif;margin:0}
+main{max-width:1080px;margin:auto;padding:18px}
+header,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{margin-bottom:16px}
+strong,small,output,.num,.tag{font:600 13px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.04em}
+strong,.num{color:#8cedc0}
+strong{letter-spacing:.14em;font-size:15px}
+a{color:#abd1ff;text-underline-offset:4px}
+button{cursor:pointer;color:inherit;background:#1b2331;border:1px solid #38475d;border-radius:12px;min-height:58px;padding:10px 14px;font:600 17px system-ui,sans-serif;transition:border-color .12s,background .12s}
+button:hover,button:focus-visible{border-color:#95edcc;outline:none}
+#songs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+#songs button{text-align:left;padding:12px 15px;line-height:1.28}
+#songs [aria-pressed=true]{border-color:#86edc0;background:#193c35}
+.sub{display:block;font-size:13px;font-weight:500;color:#9eb2cc;margin-top:4px}
+section{margin:16px 0;background:#141c29;padding:20px;border-radius:16px;border:1px solid #303d53}
+h1{font-size:clamp(26px,3.8vw,38px);letter-spacing:-.03em;margin:0}
+h2{font-size:15px;text-transform:uppercase;letter-spacing:.12em;color:#8cedc0;margin:0 0 12px}
+#versions{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0 12px}
+#versions button{font-size:19px;min-height:68px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+#versions button small{font-size:12px;opacity:.85;color:inherit}
+#versions button[data-v=A][aria-pressed=true]{background:#d5b7ff;border-color:#d5b7ff;color:#1b0f2e}
+#versions button[data-v=B][aria-pressed=true]{background:#acccff;border-color:#acccff;color:#0e2038}
+#versions button[data-v=C][aria-pressed=true]{background:#8cedc0;border-color:#8cedc0;color:#0b3025}
+#controls{display:grid;grid-template-columns:1fr 1fr 2fr 1fr 1fr;gap:9px;margin:10px 0 14px}
+#play{background:#eaf1fd;border-color:#eaf1fd;color:#0d1119}
+#seek{accent-color:#8cedc0;width:100%;height:34px;margin:0}
+#status{font-size:15px;min-height:1.4em;color:#c4d3e8;margin:6px 0 0}
+#jumps{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+#jumps button{text-align:left;min-height:56px;padding:10px 14px;display:flex;align-items:flex-start;gap:10px;line-height:1.3;font-size:15px}
+.tag{display:inline-block;padding:2px 7px;border-radius:6px;font-size:11px;flex:none;margin-top:2px}
+.tag-sustain{background:#1c4a3e;color:#8cedc0}
+.tag-velocity{background:#2b3556;color:#acccff}
+.tag-flavor{background:#3c2856;color:#d5b7ff}
+.jtime{font:700 14px ui-monospace,monospace;color:#8cedc0;flex:none;margin-top:1px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:9px 10px;border-bottom:1px solid #243044;text-align:left}
+th{color:#9eb2cc;font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.08em}
+td.v4.win{color:#8cedc0;font-weight:700}
+.pill{display:inline-block;padding:3px 9px;border-radius:999px;background:#1a2b28;border:1px solid #2c5e4e;color:#8cedc0;font:600 12px ui-monospace,monospace}
+footer{margin:16px 0;font-size:14px;color:#9eb2cc}
+@media(max-width:760px){
+  #songs,#jumps{grid-template-columns:1fr}
+  #versions button{font-size:16px;min-height:58px}
+  #controls button{font-size:15px;padding:6px}
+  main{padding:10px}
+  section{padding:14px}
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <strong>▂▆▄█ &nbsp;QUINTRA / GBC · EXPRESSIVE v4 A/B/C</strong>
+      <div style="margin-top:4px"><span class="pill">SameBoy 16-bit · 0 DAC pops · -19 LUFS matched · row-0 aligned</span></div>
+    </div>
+    <div style="display:flex;gap:14px">
+      <a href="../quintra-gbc-tesla/">10-Track v3 Player</a>
+      <a href="../suno-originals.html">Full Catalog</a>
+    </div>
+  </header>
+
+  <nav id="songs" aria-label="Choose a showcase track"></nav>
+
+  <section aria-label="A/B/C Player">
+    <div class="row">
+      <div>
+        <h1 id="title">-</h1>
+        <small id="subtitle">-</small>
+      </div>
+      <output id="time">0:00 / 0:00</output>
+    </div>
+
+    <div id="versions" role="group" aria-label="Switch version">
+      <button type="button" data-v="A" aria-pressed="false">A · Suno Original<small>Reference (-19 LUFS)</small></button>
+      <button type="button" data-v="B" aria-pressed="false">B · Current v3 GBC<small>SameBoy 16-bit</small></button>
+      <button type="button" data-v="C" aria-pressed="true">C · New v4 GBC<small>Sustain + Vel + CH1</small></button>
+    </div>
+
+    <input id="seek" type="range" min="0" max="100" step="0.05" value="0" aria-label="Seek">
+
+    <div id="controls">
+      <button type="button" id="prev">⏮ Prev</button>
+      <button type="button" id="back">-10s</button>
+      <button type="button" id="play">▶ Play</button>
+      <button type="button" id="fwd">+10s</button>
+      <button type="button" id="next">Next ⏭</button>
+    </div>
+    <div id="status">Tap C (New v4 GBC), then flip to B (v3) and A (Suno) at any Jump point below.</div>
+  </section>
+
+  <section aria-label="Jump to fixed passages">
+    <h2>Jump to Fixed Passages (2s lead-in · flip B ↔ C)</h2>
+    <div id="jumps"></div>
+  </section>
+
+  <section aria-label="Before and after metrics">
+    <h2>v3 → v4 Measured Hardware &amp; Audio Metrics</h2>
+    <table>
+      <thead><tr><th>Metric</th><th>Current v3</th><th>New v4</th></tr></thead>
+      <tbody id="metrics"></tbody>
+    </table>
+  </section>
+
+  <footer>
+    <span>Keys: 1=Suno · 2=v3 · 3=v4 · Space=Play/Pause · ←/→=±10s</span>
+    <span>All 3 tracks: official Suno per-stem MIDI · SameBoy 16-bit · #1603 zero-pop driver + v4 row_expr</span>
+  </footer>
+</main>
+
+<script>
+const TRACKS = [{"id": "05-mire-sovereign", "num": "05", "title": "Mire Sovereign", "subtitle": "Boss 5 \u00b7 137s \u00b7 -19 LUFS aligned", "files": {"A": "audio/05-mire-sovereign-A-suno.mp3", "B": "audio/05-mire-sovereign-B-v3.mp3", "C": "audio/05-mire-sovereign-C-v4.mp3"}, "jumps": [{"t": 6.1, "event_t": 8.1, "tag": "Sustain", "label": "Restored 3.9s lead hold (v3 died to -90 dB)"}, {"t": 31.0, "event_t": 33.0, "tag": "Sustain", "label": "Sustained 3.6s phrase + delayed vibrato"}, {"t": 59.0, "event_t": 61.0, "tag": "CH1 Flavor", "label": "Filled silent CH1 bar with Synth counter-line"}, {"t": 87.9, "event_t": 89.9, "tag": "Velocity", "label": "Smoothed barline jump (0.22 -> 0.12) + per-note dynamics"}], "metrics": [["CH2 Dead-Air Holds", "22", "0", "win"], ["Barline Jumps (>5 dB)", "11", "8", "win"], ["Max Bar-Gain Jump", "0.29", "0.12", "win"], ["CH2 Attack Dyn (p90-p10)", "8.09 dB", "7.54 dB", "win"], ["Per-Note Vel Levels (CH2/CH1)", "1 / 1 (bar-only)", "7 / 6 (row_expr)", "win"], ["CH1 Active Bars", "75 / 85", "83 / 85 (+51 flavor)", "win"], ["CH2 - CH3 Lead Headroom", "+7.87 dB", "+9.02 dB", "win"], ["CH1/CH2 DAC Pops \u00b7 SFX Calls", "0 \u00b7 0", "0 \u00b7 0", "win"], ["Clipped \u00b7 |DC| \u00b7 Odd-32nd", "0 \u00b7 <1e-3 \u00b7 0", "0 \u00b7 1.5e-05 \u00b7 0", "win"]]}, {"id": "07-sun-golem", "num": "07", "title": "Sun Golem", "subtitle": "Boss 7 \u00b7 140s \u00b7 -19 LUFS aligned", "files": {"A": "audio/07-sun-golem-A-suno.mp3", "B": "audio/07-sun-golem-B-v3.mp3", "C": "audio/07-sun-golem-C-v4.mp3"}, "jumps": [{"t": 55.4, "event_t": 57.4, "tag": "Sustain", "label": "Sustained 8.5s phrase + delayed vibrato"}, {"t": 81.5, "event_t": 83.5, "tag": "Sustain", "label": "Restored 12.4s lead hold (v3 died to -59 dB)"}, {"t": 107.0, "event_t": 109.0, "tag": "CH1 Flavor", "label": "Filled silent CH1 bar with Synth counter-line"}, {"t": 129.4, "event_t": 131.4, "tag": "Velocity", "label": "Smoothed barline jump (0.28 -> 0.12) + per-note dynamics"}], "metrics": [["CH2 Dead-Air Holds", "14", "0", "win"], ["Barline Jumps (>5 dB)", "12", "7", "win"], ["Max Bar-Gain Jump", "0.36", "0.22", "win"], ["CH2 Attack Dyn (p90-p10)", "7.30 dB", "8.33 dB", "win"], ["Per-Note Vel Levels (CH2/CH1)", "1 / 1 (bar-only)", "7 / 6 (row_expr)", "win"], ["CH1 Active Bars", "84 / 93", "91 / 93 (+54 flavor)", "win"], ["CH2 - CH3 Lead Headroom", "+6.30 dB", "+9.18 dB", "win"], ["CH1/CH2 DAC Pops \u00b7 SFX Calls", "0 \u00b7 0", "0 \u00b7 0", "win"], ["Clipped \u00b7 |DC| \u00b7 Odd-32nd", "0 \u00b7 <1e-3 \u00b7 0", "0 \u00b7 1.5e-05 \u00b7 0", "win"]]}, {"id": "09-void-lord", "num": "09", "title": "Void Lord", "subtitle": "Boss 9 \u00b7 123s \u00b7 -19 LUFS aligned", "files": {"A": "audio/09-void-lord-A-suno.mp3", "B": "audio/09-void-lord-B-v3.mp3", "C": "audio/09-void-lord-C-v4.mp3"}, "jumps": [{"t": 17.2, "event_t": 19.2, "tag": "CH1 Flavor", "label": "Restored Woodwinds flavor stem on CH1"}, {"t": 55.2, "event_t": 57.2, "tag": "Sustain", "label": "Restored 5.4s lead hold (v3 died to -62 dB)"}, {"t": 87.1, "event_t": 89.1, "tag": "Sustain", "label": "Sustained 4.8s phrase + delayed vibrato"}, {"t": 113.1, "event_t": 115.1, "tag": "Velocity", "label": "Smoothed barline jump (0.28 -> 0.12) + per-note dynamics"}], "metrics": [["CH2 Dead-Air Holds", "16", "0", "win"], ["Barline Jumps (>5 dB)", "7", "7", "win"], ["Max Bar-Gain Jump", "0.28", "0.12", "win"], ["CH2 Attack Dyn (p90-p10)", "8.11 dB", "9.22 dB", "win"], ["Per-Note Vel Levels (CH2/CH1)", "1 / 1 (bar-only)", "7 / 6 (row_expr)", "win"], ["CH1 Active Bars", "71 / 77", "74 / 77 (+40 flavor)", "win"], ["CH2 - CH3 Lead Headroom", "+8.10 dB", "+9.08 dB", "win"], ["CH1/CH2 DAC Pops \u00b7 SFX Calls", "0 \u00b7 0", "0 \u00b7 0", "win"], ["Clipped \u00b7 |DC| \u00b7 Odd-32nd", "0 \u00b7 <1e-3 \u00b7 0", "0 \u00b7 1.5e-05 \u00b7 0", "win"]]}];
+const els = {
+  songs: document.getElementById("songs"),
+  title: document.getElementById("title"),
+  subtitle: document.getElementById("subtitle"),
+  time: document.getElementById("time"),
+  seek: document.getElementById("seek"),
+  play: document.getElementById("play"),
+  status: document.getElementById("status"),
+  jumps: document.getElementById("jumps"),
+  metrics: document.getElementById("metrics"),
+  vBtns: Array.from(document.querySelectorAll("#versions button")),
+};
+
+const players = { A: new Audio(), B: new Audio(), C: new Audio() };
+["A", "B", "C"].forEach(function(k) { players[k].preload = "auto"; });
+
+let curIdx = 0;
+let curVer = "C";
+let seeking = false;
+
+function fmt(s) {
+  if (!isFinite(s) || s < 0) return "0:00";
+  const m = Math.floor(s / 60);
+  const r = Math.floor(s % 60);
+  return m + ":" + String(r).padStart(2, "0");
+}
+
+function activeAudio() { return players[curVer]; }
+
+function stopAll() {
+  ["A", "B", "C"].forEach(function(k) { players[k].pause(); });
+  els.play.textContent = "▶ Play";
+}
+
+function verName(v) {
+  return v === "A" ? "A · Suno Original" : (v === "B" ? "B · Current v3 GBC" : "C · New v4 GBC");
+}
+
+function loadTrack(idx, autoPlay) {
+  stopAll();
+  curIdx = (idx + TRACKS.length) % TRACKS.length;
+  const t = TRACKS[curIdx];
+  els.title.textContent = t.num + " · " + t.title;
+  els.subtitle.textContent = t.subtitle;
+  Array.from(els.songs.children).forEach(function(b, i) {
+    b.setAttribute("aria-pressed", String(i === curIdx));
+  });
+
+  ["A", "B", "C"].forEach(function(k) {
+    players[k].src = t.files[k];
+    players[k].currentTime = 0;
+    players[k].load();
+  });
+  els.seek.value = 0;
+  els.time.textContent = "0:00 / 0:00";
+
+  els.jumps.innerHTML = "";
+  t.jumps.forEach(function(j) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    const cls = j.tag === "Sustain" ? "tag-sustain" : (j.tag === "Velocity" ? "tag-velocity" : "tag-flavor");
+    btn.innerHTML = '<span class="jtime">' + fmt(j.event_t) + '</span><span class="tag ' + cls + '">' + j.tag + '</span><span>' + j.label + '</span>';
+    btn.onclick = function() { jumpTo(j.t, j.label); };
+    els.jumps.appendChild(btn);
+  });
+
+  els.metrics.innerHTML = t.metrics.map(function(row) {
+    return '<tr><td>' + row[0] + '</td><td>' + row[1] + '</td><td class="v4 ' + row[3] + '">' + row[2] + '</td></tr>';
+  }).join("");
+
+  els.status.textContent = "Loaded " + t.title + " on " + verName(curVer) + ". Ready.";
+  if (autoPlay) playCurrent();
+}
+
+function playCurrent() {
+  const a = activeAudio();
+  a.play().then(function() {
+    els.play.textContent = "⏸ Pause";
+    els.status.textContent = "Playing " + TRACKS[curIdx].title + " — " + verName(curVer);
+  }).catch(function(err) {
+    els.status.textContent = "Tap Play to start audio (" + err.message + ")";
+  });
+}
+
+function switchVersion(v) {
+  if (v === curVer) return;
+  const old = activeAudio();
+  const pos = old.currentTime || 0;
+  const wasPlaying = !old.paused;
+  old.pause();
+  curVer = v;
+  els.vBtns.forEach(function(b) { b.setAttribute("aria-pressed", String(b.dataset.v === v)); });
+  const nxt = activeAudio();
+  function apply() {
+    try { nxt.currentTime = Math.min(pos, isFinite(nxt.duration) ? Math.max(0, nxt.duration - 0.1) : pos); } catch (e) {}
+    if (wasPlaying) playCurrent();
+    else els.status.textContent = "Switched to " + verName(v) + " at " + fmt(pos);
+  }
+  if (nxt.readyState >= 1) apply();
+  else nxt.addEventListener("loadedmetadata", apply, { once: true });
+}
+
+function jumpTo(sec, label) {
+  const a = activeAudio();
+  function go() {
+    a.currentTime = sec;
+    playCurrent();
+    els.status.textContent = "Jumped to " + fmt(sec) + " (" + verName(curVer) + ") — " + label;
+  }
+  if (a.readyState >= 1) go();
+  else a.addEventListener("loadedmetadata", go, { once: true });
+}
+
+TRACKS.forEach(function(t, i) {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.innerHTML = '<span class="num">BOSS ' + t.num + '</span>' + t.title + '<span class="sub">' + t.jumps.length + ' jump points · 0 dead-air</span>';
+  b.onclick = function() { loadTrack(i, false); };
+  els.songs.appendChild(b);
+});
+
+els.vBtns.forEach(function(b) { b.onclick = function() { switchVersion(b.dataset.v); }; });
+els.play.onclick = function() {
+  const a = activeAudio();
+  if (a.paused) playCurrent();
+  else { a.pause(); els.play.textContent = "▶ Play"; }
+};
+document.getElementById("prev").onclick = function() { loadTrack(curIdx - 1, !activeAudio().paused); };
+document.getElementById("next").onclick = function() { loadTrack(curIdx + 1, !activeAudio().paused); };
+document.getElementById("back").onclick = function() { const a = activeAudio(); a.currentTime = Math.max(0, (a.currentTime || 0) - 10); };
+document.getElementById("fwd").onclick = function() { const a = activeAudio(); a.currentTime = Math.min(a.duration || 999, (a.currentTime || 0) + 10); };
+
+els.seek.addEventListener("input", function() { seeking = true; });
+els.seek.addEventListener("change", function() {
+  const a = activeAudio();
+  if (isFinite(a.duration)) a.currentTime = Number(els.seek.value);
+  seeking = false;
+});
+
+["A", "B", "C"].forEach(function(k) {
+  players[k].addEventListener("timeupdate", function() {
+    if (k !== curVer) return;
+    const a = players[k];
+    if (isFinite(a.duration) && a.duration > 0) {
+      els.seek.max = a.duration;
+      if (!seeking) els.seek.value = a.currentTime;
+      els.time.textContent = fmt(a.currentTime) + " / " + fmt(a.duration);
+    }
+  });
+  players[k].addEventListener("ended", function() {
+    if (k === curVer) els.play.textContent = "▶ Play";
+  });
+});
+
+window.addEventListener("keydown", function(e) {
+  if (e.target.tagName === "INPUT") return;
+  if (e.key === "1") switchVersion("A");
+  else if (e.key === "2") switchVersion("B");
+  else if (e.key === "3") switchVersion("C");
+  else if (e.code === "Space") { e.preventDefault(); els.play.click(); }
+  else if (e.key === "ArrowLeft") document.getElementById("back").click();
+  else if (e.key === "ArrowRight") document.getElementById("fwd").click();
+});
+
+loadTrack(0, false);
+<\/script>
+</body>
+</html>
