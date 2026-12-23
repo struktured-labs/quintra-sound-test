@@ -75,3 +75,8 @@ details p{margin:6px 0}
 #filters[hidden]{display:none}
 #full{width:100%;font-size:14px;color:var(--mint);padding:10px 0}
 @media(max-width:430px){#collections button{font-size:12px}#collections button:not(:first-child)::before{margin-right:3px}}
+
+#collections button[data-key="stage"]{grid-column:1/-1}
+#versions{flex-wrap:wrap}
+#versions button{min-width:55px;white-space:nowrap}
+@media(max-width:480px){#versions button{flex:1 0 22%}}

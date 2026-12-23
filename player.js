@@ -3,10 +3,10 @@ const $ = id => document.getElementById(id)
 const audio = document.querySelector('audio')
 const canvas = document.querySelector('canvas')
 const clock = t => Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')
-const names = {latest:'GBC',suno:'Suno',warm:'Warm',low:'Low HP',warm_low:'Warm HP'}
+const names = {latest:'GBC',suno:'Suno',warm:'Warm',low:'Low HP',warm_low:'Warm HP',prior:'Prior',prior_low:'Prior HP'}
 const pad = i => String(i).padStart(2,'0')
 let library,clips,album,track,version,pending,repeat=false,passage=null,category='All',queue=[],seq=0
-const playlists={all:'Full tracks',arp:'Arpeggio Highlights',hook:'Catchy Tunes',review:'Gap Review'}
+const playlists={all:'Full tracks',arp:'Arpeggio Highlights',hook:'Catchy Tunes',review:'Gap Review',stage:'Original Stage Melodies'}
 function collection(key){
   album=key==='all'?library:clips.filter(x=>x.group===key)
   category='All'
@@ -148,7 +148,7 @@ function advance(dir){
 function route(){
   const [id,t,v]=location.hash.slice(1).split('@')
   const clip=clips.find(x=>x.id===id)
-  const key=clip?.group||(['arp','hook','review'].includes(id)?id:'all')
+  const key=clip?.group||(['arp','hook','review','stage'].includes(id)?id:'all')
   collection(key)
   select(clip||album.find(x=>x.id===id)||album[key==='all'?4:0],v==='source'?'suno':v==='previous'?'warm':v,Number(t)||0,false)
 }
@@ -157,9 +157,9 @@ function icon(){
   $('play').querySelector('path').setAttribute('d',audio.paused?'M6 3l15 9-15 9z':'M5 4h5v16H5zM14 4h5v16h-5z')
 }
 async function init(){
-  library=await (await fetch('album.json?v=10')).json()
+  library=await (await fetch('album.json?v=11')).json()
   album=library
-  clips=await (await fetch('highlights.json?v=9')).json()
+  clips=await (await fetch('highlights.json?v=11')).json()
   for(const [key,label] of Object.entries(playlists)){
     const b=button(label,()=>{
       if(key==='all'){
