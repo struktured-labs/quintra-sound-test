@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Quintra · Expressive v5 GBC A/B Player (All 10 Tracks)</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{background:#0d1119;color:#eef3fc;font:17px system-ui,-apple-system,sans-serif;margin:0}
+main{max-width:1120px;margin:auto;padding:18px}
+header,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{margin-bottom:14px}
+strong,small,output,.num,.tag{font:600 13px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.04em}
+strong,.num{color:#8cedc0}
+strong{letter-spacing:.14em;font-size:15px}
+a{color:#abd1ff;text-underline-offset:4px}
+button{cursor:pointer;color:inherit;background:#1b2331;border:1px solid #38475d;border-radius:12px;min-height:54px;padding:10px 14px;font:600 16px system-ui,sans-serif;transition:border-color .12s,background .12s}
+button:hover,button:focus-visible{border-color:#95edcc;outline:none}
+#songs{display:grid;grid-template-columns:repeat(5,1fr);gap:9px}
+#songs button{text-align:left;padding:10px 12px;line-height:1.25;font-size:15px;min-height:66px}
+#songs [aria-pressed=true]{border-color:#86edc0;background:#193c35}
+.sub{display:block;font-size:12px;font-weight:500;color:#9eb2cc;margin-top:4px}
+section{margin:14px 0;background:#141c29;padding:18px;border-radius:16px;border:1px solid #303d53}
+h1{font-size:clamp(24px,3.5vw,36px);letter-spacing:-.03em;margin:0}
+h2{font-size:14px;text-transform:uppercase;letter-spacing:.12em;color:#8cedc0;margin:0 0 12px}
+#versions{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0 12px}
+#versions.three{grid-template-columns:repeat(3,1fr)}
+#versions button{font-size:18px;min-height:66px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+#versions button small{font-size:12px;opacity:.85;color:inherit}
+#versions button[data-v=A][aria-pressed=true]{background:#d5b7ff;border-color:#d5b7ff;color:#1b0f2e}
+#versions button[data-v=B][aria-pressed=true]{background:#acccff;border-color:#acccff;color:#0e2038}
+#versions button[data-v=C][aria-pressed=true]{background:#8cedc0;border-color:#8cedc0;color:#0b3025}
+#versions button[data-v=D][aria-pressed=true]{background:#ffd494;border-color:#ffd494;color:#2e1c06}
+#versions button.hidden{display:none}
+#controls{display:grid;grid-template-columns:1fr 1fr 2fr 1fr 1fr;gap:9px;margin:10px 0 14px}
+#play{background:#eaf1fd;border-color:#eaf1fd;color:#0d1119}
+#seek{accent-color:#8cedc0;width:100%;height:34px;margin:0}
+#status{font-size:14px;min-height:1.4em;color:#c4d3e8;margin:6px 0 0}
+#jumps{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+#jumps button{text-align:left;min-height:56px;padding:10px 14px;display:flex;align-items:flex-start;gap:10px;line-height:1.3;font-size:15px}
+.tag{display:inline-block;padding:2px 7px;border-radius:6px;font-size:11px;flex:none;margin-top:2px}
+.tag-arp{background:#1c4a3e;color:#8cedc0}
+.tag-scoop{background:#2b3556;color:#acccff}
+.tag-fill{background:#4a2b1c;color:#ffd494}
+.tag-ghost{background:#3c2856;color:#d5b7ff}
+.jtime{font:700 14px ui-monospace,monospace;color:#8cedc0;flex:none;margin-top:1px}
+.grid-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.stat{background:#101723;border:1px solid #263349;border-radius:12px;padding:12px}
+.stat .k{font:600 11px ui-monospace,monospace;text-transform:uppercase;letter-spacing:.08em;color:#9eb2cc}
+.stat .v{font:700 20px ui-monospace,monospace;color:#8cedc0;margin-top:4px}
+.stat .d{font-size:12px;color:#b2c4dc;margin-top:3px}
+.pill{display:inline-block;padding:3px 9px;border-radius:999px;background:#1a2b28;border:1px solid #2c5e4e;color:#8cedc0;font:600 12px ui-monospace,monospace}
+footer{margin:16px 0;font-size:14px;color:#9eb2cc}
+@media(max-width:900px){
+  #songs{grid-template-columns:repeat(2,1fr)}
+  .grid-stats{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:640px){
+  #songs,#jumps,.grid-stats{grid-template-columns:1fr}
+  #versions button{font-size:15px;min-height:56px}
+  #controls button{font-size:14px;padding:6px}
+  main{padding:10px}
+  section{padding:14px}
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <strong>QUINTRA · EXPRESSIVE v5 GBC A/B</strong>
+      <div style="font-size:13px;color:#9eb2cc;margin-top:2px">All 10 Tracks · 30Hz CH1 Chord Arps · Pitch Scoops &amp; Duty Flicks · CH4 Ghost Snares, Tom Fills &amp; Crashes</div>
+    </div>
+    <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">
+      <span class="pill">SameBoy 16-bit · −19 LUFS · 0 Pops · 0 Clip</span>
+      <a href="../v4-ab/">v4 A/B</a>
+      <a href="../suno-originals.html">All Tracks</a>
+    </div>
+  </header>
+
+  <div id="songs" role="group" aria-label="Select track"></div>
+
+  <section>
+    <div class="row">
+      <h1 id="title">Loading…</h1>
+      <output id="time">0:00 / 0:00</output>
+    </div>
+
+    <div id="versions" role="group" aria-label="Switch version">
+      <button data-v="A" aria-pressed="false">A · Suno<small>Original reference</small></button>
+      <button data-v="B" aria-pressed="false">B · v3 GBC<small>Baseline SameBoy</small></button>
+      <button data-v="C" aria-pressed="true">C · v5 GBC<small>Expressive v5</small></button>
+      <button data-v="D" aria-pressed="false">D · v4 GBC<small>v4 showcase</small></button>
+    </div>
+
+    <div id="controls">
+      <button id="prev">⏮ Prev</button>
+      <button id="back">−10s</button>
+      <button id="play">▶ Play</button>
+      <button id="fwd">+10s</button>
+      <button id="next">Next ⏭</button>
+    </div>
+
+    <input id="seek" type="range" min="0" max="100" step="0.05" value="0" aria-label="Seek">
+    <div id="status">Tap Play, then flip live between A (Suno), B (v3), and C (v5) at any timestamp. Keys: 1–4 switch, Space play/pause, ←/→ ±10s.</div>
+  </section>
+
+  <section>
+    <h2>Jump to Expressive v5 Highlights</h2>
+    <div id="jumps"></div>
+  </section>
+
+  <section>
+    <h2>Verified Hardware &amp; Arrangement Metrics</h2>
+    <div class="grid-stats" id="stats"></div>
+  </section>
+
+  <footer>
+    <span>Row-0 aligned · Loudness-matched (−19 LUFS / −1.5 dBTP) · 10/10 tracks pass CH2−CH3 ≥ +3.0 dB, 0 DAC pops, 0 SFX, 0 clipping, 0 odd-32nd flams, 0 dead-air holds.</span>
+    <span>Retro Chip Music · Struktured Labs</span>
+  </footer>
+</main>
+
+<script>
+const TRACKS = [{"key":"01-crystal-colossus","title":"Crystal Colossus (Boss 1)","bars":71,"duration_s":109.0,"files":{"A":"audio/01-crystal-colossus-A-suno.mp3","B":"audio/01-crystal-colossus-B-v3.mp3","C":"audio/01-crystal-colossus-C-v5.mp3"},"has_v4":false,"ch2_ch3":8.42,"ch2_ch1":7.06,"pops":[0,0],"sfx":0,"clipped":0,"dc":-1.55e-05,"flams":0,"dead_air":0,"atk_dyn":6.04,"arp_bars":30,"ch1_v3":70,"ch1_v5":70,"flavor_bars":2,"duty_flicks":115,"pitch_scoops":67,"ghost_snares":38,"tom_hits":19,"tom_bars":13,"crashes":9,"jumps":[{"t":12.3,"event_t":13.8,"tag":"30Hz Arp","label":"CH1 30Hz maj chord arpeggio (bar 10)"},{"t":22.7,"event_t":24.2,"tag":"Drum Fill","label":"CH4 descending tom fill + downbeat crash (bar 16)"}]},{"key":"02-briar-crown","title":"Briar Crown (Boss 2)","bars":49,"duration_s":71.2,"files":{"A":"audio/02-briar-crown-A-suno.mp3","B":"audio/02-briar-crown-B-v3.mp3","C":"audio/02-briar-crown-C-v5.mp3"},"has_v4":false,"ch2_ch3":4.0,"ch2_ch1":7.76,"pops":[0,0],"sfx":0,"clipped":0,"dc":-1.52e-05,"flams":0,"dead_air":0,"atk_dyn":6.92,"arp_bars":14,"ch1_v3":48,"ch1_v5":48,"flavor_bars":1,"duty_flicks":114,"pitch_scoops":52,"ghost_snares":22,"tom_hits":21,"tom_bars":9,"crashes":7,"jumps":[{"t":5.8,"event_t":7.3,"tag":"30Hz Arp","label":"CH1 30Hz maj chord arpeggio (bar 6)"},{"t":21.4,"event_t":22.9,"tag":"Drum Fill","label":"CH4 descending tom fill + downbeat crash (bar 16)"}]},{"key":"03-kilnback","title":"Kilnback (Boss 3)","bars":33,"duration_s":51.7,"files":{"A":"audio/03-kilnback-A-suno.mp3","B":"audio/03-kilnback-B-v3.mp3","C":"audio/03-kilnback-C-v5.mp3"},"has_v4":false,"ch2_ch3":7.03,"ch2_ch1":8.23,"pops":[0,0],"sfx":0,"clipped":0,"dc":-1.51e-05,"flams":0,"dead_air":0,"atk_dyn":4.18,"arp_bars":14,"ch1_v3":29,"ch1_v5":30,"flavor_bars":4,"duty_flicks":37,"pitch_scoops":28,"ghost_snares":16,"tom_hits":16,"tom_bars":8,"crashes":5,"jumps":[{"t":4.8,"event_t":6.3,"tag":"30Hz Arp","label":"CH1 30Hz sus2 chord arpeggio (bar 5)"},{"t":16.9,"event_t":18.4,"tag":"Scoop + Flick","label":"CH2 pitch scoop + 12.5% duty attack transient"},{"t":29.5,"event_t":31.0,"tag":"Drum Fill","label":"CH4 descending tom fill + downbeat crash (bar 20)"}]},{"key":"04-frost-wyrm","title":"Frost Wyrm (Boss 4)","bars":69,"duration_s":110.4,"files":{"A":"audio/04-frost-wyrm-A-suno.mp3","B":"audio/04-frost-wyrm-B-v3.mp3","C":"audio/04-frost-wyrm-C-v5.mp3"},"has_v4":false,"ch2_ch3":8.59,"ch2_ch1":7.14,"pops":[0,0],"sfx":0,"clipped":0,"dc":-1.53e-05,"flams":0,"dead_air":0,"atk_dyn":8.94,"arp_bars":24,"ch1_v3":64,"ch1_v5":68,"flavor_bars":6,"duty_flicks":171,"pitch_scoops":39,"ghost_snares":34,"tom_hits":16,"tom_bars":11,"crashes":8,"jumps":[{"t":11.3,"event_t":12.8,"tag":"30Hz Arp","label":"CH1 30Hz sus2 chord arpeggio (bar 9)"},{"t":24.7,"event_t":26.2,"tag":"Scoop + Flick","label":"CH2 pitch scoop + 12.5% duty attack transient"},{"t":36.5,"event_t":38.0,"tag":"Drum Fill","label":"CH4 descending tom fill + downbeat crash (bar 24)"}]},{"key":"05-mire-sovereign","title":"Mire Sovereign (Boss 5)","bars":85,"duration_s":137.0,"files":{"A":"audio/05-mire-sovereign-A-suno.mp3","B":"audio/05-mire-sovereign-B-v3.mp3","C":"audio/05-mire-sovereign-C-v5.mp3","D":"audio/05-mire-sovereign-D-v4.mp3"},"has_v4":true,"ch2_ch3":8.76,"ch2_ch1":8.68,"pops":[0,0],"sfx":0,"clipped":0,"dc":-1.53e-05,"flams":0,"dead_air":0,"atk_dyn":9.01,"arp_bars":50,"ch1_v3":75,"ch1_v5":81,"flavor_bars":13,"duty_flicks":87,"pitch_scoops":66,"ghost_snares":18,"tom_hits":10,"tom_bars":11,"crashes":11,"jumps":[{"t":9.8,"event_t":11.3,"tag":"30Hz Arp","label":"CH1 30Hz min chord arpeggio (bar 8)"},{"t":30.3,"event_t":31.8,"tag":"Drum Fill","label":"CH4 descending tom fill + downbeat crash (bar 20)"},{"t":49.2,"event_t":50.7,"tag":"Ghost Groove","label":"CH4 syncopated ghost-snare pocket"}]},{"key":"06-shadow-reaper","title":"Shadow Reaper (Boss 6)","bars":81,"duration_s":129.6,"files":{"A":"audio/06-shadow-reaper-A-suno.mp3","B":"audio/06-shadow-reaper-B-v3.mp3","C":"audio/06-shadow-reaper-C-v5.mp3"},"has_v4":false,"ch2_ch3":3.67,"ch2_ch1":8.11,"pops":[0,0],"sfx":0,"clipped":0,"dc":-1.53e-05,"flams":0,"dead_air":0,"atk_dyn":12.73,"arp_bars":23,"ch1_v3":77,"ch1_v5":80,"flavor_bars":4,"duty_flicks":186,"pitch_scoops":73,"ghost_snares":81,"tom_hits":7,"tom_bars":4,"crashes":11,"jumps":[{"t":12.9,"event_t":14.4,"tag":"30Hz Arp","label":"CH1 30Hz min chord arpeggio (bar 10)"},{"t":23.7,"event_t":25.2,"tag":"Drum Fill","label":"CH4 descending tom fill + downbeat crash (bar 16)"}]},{"key":"07-sun-golem","title":"Sun Golem (Boss 7)","bars":93,"duration_s":139.6,"files":{"A":"audio/07-sun-golem-A-suno.mp3","B":"audio/07-sun-golem-B-v3.mp3","C":"audio/07-sun-golem-C-v5.mp3","D":"audio/07-sun-golem-D-v4.mp3"},"has_v4":true,"ch2_ch3":9.12,"ch2_ch1":8.37,"pops":[0,0],"sfx":0,"clipped":0,"dc":-1.53e-05,"flams":0,"dead_air":0,"atk_dyn":8.09,"arp_bars":38,"ch1_v3":84,"ch1_v5":91,"flavor_bars":13,"duty_flicks":121,"pitch_scoops":56,"ghost_snares":79,"tom_hits":29,"tom_bars":17,"crashes":12,"jumps":[{"t":9.0,"event_t":10.5,"tag":"30Hz Arp","label":"CH1 30Hz min chord arpeggio (bar 8)"},{"t":22.1,"event_t":23.6,"tag":"Drum Fill","label":"CH4 descending tom fill + downbeat crash (bar 16)"}]},{"key":"09-void-lord","title":"Void Lord (Boss 9)","bars":77,"duration_s":123.2,"files":{"A":"audio/09-void-lord-A-suno.mp3","B":"audio/09-void-lord-B-v3.mp3","C":"audio/09-void-lord-C-v5.mp3","D":"audio/09-void-lord-D-v4.mp3"},"has_v4":true,"ch2_ch3":9.81,"ch2_ch1":8.74,"pops":[0,0],"sfx":0,"clipped":0,"dc":-1.54e-05,"flams":0,"dead_air":0,"atk_dyn":9.17,"arp_bars":30,"ch1_v3":71,"ch1_v5":74,"flavor_bars":10,"duty_flicks":150,"pitch_scoops":58,"ghost_snares":49,"tom_hits":19,"tom_bars":11,"crashes":10,"jumps":[{"t":12.9,"event_t":14.4,"tag":"30Hz Arp","label":"CH1 30Hz maj7 chord arpeggio (bar 10)"},{"t":23.8,"event_t":25.3,"tag":"Scoop + Flick","label":"CH2 pitch scoop + 12.5% duty attack transient"},{"t":36.5,"event_t":38.0,"tag":"Drum Fill","label":"CH4 descending tom fill + downbeat crash (bar 24)"}]},{"key":"10-hexa-dragmar","title":"Hexa-Dragmar (Boss 10)","bars":50,"duration_s":64.0,"files":{"A":"audio/10-hexa-dragmar-A-suno.mp3","B":"audio/10-hexa-dragmar-B-v3.mp3","C":"audio/10-hexa-dragmar-C-v5.mp3"},"has_v4":false,"ch2_ch3":7.87,"ch2_ch1":6.53,"pops":[0,0],"sfx":0,"clipped":0,"dc":-1.54e-05,"flams":0,"dead_air":0,"atk_dyn":4.62,"arp_bars":14,"ch1_v3":49,"ch1_v5":49,"flavor_bars":0,"duty_flicks":110,"pitch_scoops":45,"ghost_snares":13,"tom_hits":3,"tom_bars":4,"crashes":7,"jumps":[{"t":2.7,"event_t":4.2,"tag":"Scoop + Flick","label":"CH2 pitch scoop + 12.5% duty attack transient"},{"t":21.5,"event_t":23.0,"tag":"30Hz Arp","label":"CH1 30Hz maj chord arpeggio (bar 19)"},{"t":44.3,"event_t":45.8,"tag":"Drum Fill","label":"CH4 descending tom fill + downbeat crash (bar 36)"}]},{"key":"riftwild-secret-dungeon","title":"Riftwild Secret Dungeon","bars":66,"duration_s":122.7,"files":{"A":"audio/riftwild-secret-dungeon-A-suno.mp3","B":"audio/riftwild-secret-dungeon-B-v3.mp3","C":"audio/riftwild-secret-dungeon-C-v5.mp3"},"has_v4":false,"ch2_ch3":8.65,"ch2_ch1":7.11,"pops":[0,0],"sfx":0,"clipped":0,"dc":-1.54e-05,"flams":0,"dead_air":0,"atk_dyn":5.64,"arp_bars":15,"ch1_v3":62,"ch1_v5":64,"flavor_bars":6,"duty_flicks":150,"pitch_scoops":65,"ghost_snares":6,"tom_hits":5,"tom_bars":5,"crashes":9,"jumps":[{"t":3.6,"event_t":5.1,"tag":"Scoop + Flick","label":"CH2 pitch scoop + 12.5% duty attack transient"},{"t":15.2,"event_t":16.7,"tag":"30Hz Arp","label":"CH1 30Hz sus2 chord arpeggio (bar 10)"},{"t":27.8,"event_t":29.3,"tag":"Drum Fill","label":"CH4 descending tom fill + downbeat crash (bar 16)"},{"t":101.8,"event_t":103.3,"tag":"Ghost Groove","label":"CH4 syncopated ghost-snare pocket"}]}];
+
+const players = {
+  A: new Audio(),
+  B: new Audio(),
+  C: new Audio(),
+  D: new Audio()
+};
+Object.values(players).forEach(function(a) { a.preload = "auto"; });
+
+let curIdx = 0;
+let curVer = "C";
+let seeking = false;
+
+const els = {
+  songs: document.getElementById("songs"),
+  title: document.getElementById("title"),
+  time: document.getElementById("time"),
+  versions: document.getElementById("versions"),
+  vBtns: Array.from(document.querySelectorAll("#versions button")),
+  play: document.getElementById("play"),
+  seek: document.getElementById("seek"),
+  status: document.getElementById("status"),
+  jumps: document.getElementById("jumps"),
+  stats: document.getElementById("stats")
+};
+
+function fmt(sec) {
+  if (!isFinite(sec) || sec < 0) return "0:00";
+  const s = Math.floor(sec);
+  return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+}
+
+function tagClass(tag) {
+  const t = tag.toLowerCase();
+  if (t.indexOf("arp") >= 0) return "tag-arp";
+  if (t.indexOf("scoop") >= 0 || t.indexOf("flick") >= 0) return "tag-scoop";
+  if (t.indexOf("fill") >= 0) return "tag-fill";
+  return "tag-ghost";
+}
+
+function activeAudio() { return players[curVer]; }
+
+function stopAll() {
+  Object.values(players).forEach(function(a) { a.pause(); });
+}
+
+function renderSongButtons() {
+  els.songs.innerHTML = "";
+  TRACKS.forEach(function(t, i) {
+    const b = document.createElement("button");
+    b.setAttribute("aria-pressed", i === curIdx ? "true" : "false");
+    b.innerHTML = t.title.replace(" (Boss ", "<br><span class=sub>Boss ").replace(")", "") +
+      (t.title.indexOf("(Boss") >= 0 ? " · " + t.arp_bars + " arps</span>" : "<span class=sub>" + t.arp_bars + " arps · " + t.bars + " bars</span>");
+    b.onclick = function() { loadTrack(i, !activeAudio().paused); };
+    els.songs.appendChild(b);
+  });
+}
+
+function renderStats(t) {
+  const cards = [
+    {k: "CH1 30Hz Arps", v: t.arp_bars + " bars", d: "Active CH1: " + t.ch1_v3 + " → " + t.ch1_v5 + " / " + t.bars + " bars"},
+    {k: "CH2 Micro-Phrasing", v: t.pitch_scoops + " / " + t.duty_flicks, d: "Pitch scoops / 12.5% duty flicks"},
+    {k: "CH4 Groove & Fills", v: t.tom_bars + " fills", d: t.tom_hits + " toms · " + t.crashes + " crashes · " + t.ghost_snares + " ghosts"},
+    {k: "Lead Hierarchy", v: "+" + t.ch2_ch3.toFixed(2) + " dB", d: "CH2−CH3 (≥+3 dB) · CH2−CH1 +" + t.ch2_ch1.toFixed(2) + " dB"},
+    {k: "Dead-Air Holds", v: String(t.dead_air), d: "CH2 attack dyn: " + t.atk_dyn.toFixed(2) + " dB (p90−p10)"},
+    {k: "APU DAC Pops", v: t.pops[0] + " / " + t.pops[1], d: "CH1 / CH2 NRx2 off-events · SFX: " + t.sfx},
+    {k: "Signal Integrity", v: t.clipped + " clip", d: "DC " + t.dc.toExponential(2) + " · Flams: " + t.flams},
+    {k: "Track Length", v: fmt(t.duration_s), d: t.bars + " bars · SameBoy 16-bit −19 LUFS"}
+  ];
+  els.stats.innerHTML = cards.map(function(c) {
+    return '<div class="stat"><div class="k">' + c.k + '</div><div class="v">' + c.v + '</div><div class="d">' + c.d + '</div></div>';
+  }).join("");
+}
+
+function renderJumps(t) {
+  els.jumps.innerHTML = "";
+  t.jumps.forEach(function(j) {
+    const b = document.createElement("button");
+    b.innerHTML = '<span class="jtime">' + fmt(j.t) + '</span>' +
+      '<span class="tag ' + tagClass(j.tag) + '">' + j.tag + '</span>' +
+      '<span>' + j.label + '</span>';
+    b.onclick = function() {
+      const a = activeAudio();
+      const target = Math.max(0, j.t);
+      const go = function() {
+        a.currentTime = target;
+        playCurrent();
+        els.status.textContent = "Jumped to " + fmt(target) + " (" + j.tag + ") on Version " + curVer;
+      };
+      if (a.readyState >= 1) go();
+      else { a.addEventListener("loadedmetadata", go, {once: true}); a.load(); }
+    };
+    els.jumps.appendChild(b);
+  });
+}
+
+function syncVersionButtons() {
+  const t = TRACKS[curIdx];
+  els.versions.classList.toggle("three", !t.has_v4);
+  els.vBtns.forEach(function(b) {
+    const v = b.dataset.v;
+    if (v === "D") b.classList.toggle("hidden", !t.has_v4);
+    b.setAttribute("aria-pressed", v === curVer ? "true" : "false");
+  });
+}
+
+function playCurrent() {
+  stopAll();
+  const a = activeAudio();
+  a.play().then(function() {
+    els.play.textContent = "⏸ Pause";
+  }).catch(function(err) {
+    els.status.textContent = "Playback blocked — tap Play again (" + err.message + ")";
+  });
+}
+
+function switchVersion(nextVer) {
+  const t = TRACKS[curIdx];
+  if (!t.files[nextVer] || nextVer === curVer) return;
+  const oldA = activeAudio();
+  const wasPlaying = !oldA.paused;
+  const pos = oldA.currentTime || 0;
+  oldA.pause();
+  curVer = nextVer;
+  syncVersionButtons();
+  const newA = activeAudio();
+  const apply = function() {
+    if (isFinite(newA.duration)) newA.currentTime = Math.min(pos, Math.max(0, newA.duration - 0.05));
+    if (wasPlaying) playCurrent();
+    els.status.textContent = "Switched to Version " + curVer + " at " + fmt(pos);
+  };
+  if (newA.readyState >= 1) apply();
+  else { newA.addEventListener("loadedmetadata", apply, {once: true}); newA.load(); }
+}
+
+function loadTrack(idx, autoplay) {
+  stopAll();
+  curIdx = (idx + TRACKS.length) % TRACKS.length;
+  const t = TRACKS[curIdx];
+  if (!t.files[curVer]) curVer = "C";
+  els.title.textContent = t.title;
+  ["A", "B", "C", "D"].forEach(function(k) {
+    if (t.files[k]) {
+      players[k].src = t.files[k];
+      players[k].load();
+    } else {
+      players[k].removeAttribute("src");
+    }
+  });
+  els.seek.value = 0;
+  els.time.textContent = "0:00 / " + fmt(t.duration_s);
+  els.play.textContent = "▶ Play";
+  renderSongButtons();
+  syncVersionButtons();
+  renderJumps(t);
+  renderStats(t);
+  els.status.textContent = "Loaded " + t.title + " · Version " + curVer + " ready";
+  if (autoplay) playCurrent();
+}
+
+els.vBtns.forEach(function(b) { b.onclick = function() { switchVersion(b.dataset.v); }; });
+els.play.onclick = function() {
+  const a = activeAudio();
+  if (a.paused) playCurrent();
+  else { a.pause(); els.play.textContent = "▶ Play"; }
+};
+document.getElementById("prev").onclick = function() { loadTrack(curIdx - 1, !activeAudio().paused); };
+document.getElementById("next").onclick = function() { loadTrack(curIdx + 1, !activeAudio().paused); };
+document.getElementById("back").onclick = function() { const a = activeAudio(); a.currentTime = Math.max(0, (a.currentTime || 0) - 10); };
+document.getElementById("fwd").onclick = function() { const a = activeAudio(); a.currentTime = Math.min(a.duration || 999, (a.currentTime || 0) + 10); };
+
+els.seek.addEventListener("input", function() { seeking = true; });
+els.seek.addEventListener("change", function() {
+  const a = activeAudio();
+  if (isFinite(a.duration)) a.currentTime = Number(els.seek.value);
+  seeking = false;
+});
+
+["A", "B", "C", "D"].forEach(function(k) {
+  players[k].addEventListener("timeupdate", function() {
+    if (k !== curVer) return;
+    const a = players[k];
+    if (isFinite(a.duration) && a.duration > 0) {
+      els.seek.max = a.duration;
+      if (!seeking) els.seek.value = a.currentTime;
+      els.time.textContent = fmt(a.currentTime) + " / " + fmt(a.duration);
+    }
+  });
+  players[k].addEventListener("ended", function() {
+    if (k === curVer) els.play.textContent = "▶ Play";
+  });
+});
+
+window.addEventListener("keydown", function(e) {
+  if (e.target.tagName === "INPUT") return;
+  if (e.key === "1") switchVersion("A");
+  else if (e.key === "2") switchVersion("B");
+  else if (e.key === "3") switchVersion("C");
+  else if (e.key === "4") switchVersion("D");
+  else if (e.code === "Space") { e.preventDefault(); els.play.click(); }
+  else if (e.key === "ArrowLeft") document.getElementById("back").click();
+  else if (e.key === "ArrowRight") document.getElementById("fwd").click();
+});
+
+loadTrack(0, false);
+<\/script>
+</body>
+</html>
