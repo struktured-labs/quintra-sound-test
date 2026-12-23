@@ -93,7 +93,8 @@ function select(x,v,t,play,keep=false){
   audio.pause()
   track=x
   version=Object.hasOwn(x.versions,v)?v:'latest'
-  const {sec,url}=recording()
+  const {sec,url,revision}=recording()
+  const source=revision ? url+'?v='+revision : url
   pending=Math.min(Math.max(0,t),sec-.05)
   setLoop(repeat,keep?passage:null)
   if(!keep)$('notes').open=x.group==='review'
@@ -116,7 +117,7 @@ function select(x,v,t,play,keep=false){
   document.title=x.name+' • Quintra'
   $('end').textContent=clock(sec)
   $('seek').max=sec
-  $('download').href=url
+  $('download').href=source
   $('notes').hidden=!x.note
   $('note').textContent=x.note||''
   $('versions').replaceChildren(...Object.keys(names).filter(k=>x.versions[k]).map(k=>{
@@ -134,7 +135,7 @@ function select(x,v,t,play,keep=false){
     return button(clock(Math.round(t)),()=>{setLoop(repeat);seek(t);bookmark();start()})
   }))
   showList()
-  audio.src=url
+  audio.src=source
   audio.load()
   bookmark()
   paint()
@@ -156,7 +157,7 @@ function icon(){
   $('play').querySelector('path').setAttribute('d',audio.paused?'M6 3l15 9-15 9z':'M5 4h5v16H5zM14 4h5v16h-5z')
 }
 async function init(){
-  library=await (await fetch('album.json?v=9')).json()
+  library=await (await fetch('album.json?v=10')).json()
   album=library
   clips=await (await fetch('highlights.json?v=9')).json()
   for(const [key,label] of Object.entries(playlists)){
