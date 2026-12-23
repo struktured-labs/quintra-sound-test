@@ -157,9 +157,9 @@ function icon(){
   $('play').querySelector('path').setAttribute('d',audio.paused?'M6 3l15 9-15 9z':'M5 4h5v16H5zM14 4h5v16h-5z')
 }
 async function init(){
-  library=await (await fetch('album.json?v=11')).json()
+  library=await (await fetch('album.json?v=12')).json()
   album=library
-  clips=await (await fetch('highlights.json?v=11')).json()
+  clips=await (await fetch('highlights.json?v=12')).json()
   for(const [key,label] of Object.entries(playlists)){
     const b=button(label,()=>{
       if(key==='all'){
