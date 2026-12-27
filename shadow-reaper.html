@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0d1016">
+<title>Shadow Reaper at 1:26.5 • Quintra</title>
+<link rel="stylesheet" href="player.css?v=14">
+<style>
+header,main{width:min(620px,92%)}
+main{display:block;padding:18px 0 40px}
+section{background:#191e28;border:1px solid #373f4b;border-radius:16px;padding:18px;margin-bottom:14px;overflow:hidden}
+.cover{display:block;width:calc(100% + 36px);height:clamp(98px,17vh,160px);object-fit:cover;image-rendering:pixelated;margin:-18px -18px 16px}
+h2{font-size:20px}
+a,strong{color:var(--mint)}
+p{margin:8px 0 12px;color:#d2d9e8;font-size:15px;line-height:1.5}
+audio{display:block;width:100%;margin-top:10px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.row a{font:600 13px var(--mono);padding:6px 0}
+button{padding:12px 7px;border:1px solid #40565b;background:#202d36;border-radius:8px;font-size:14px;font-weight:650;flex:1}
+button[aria-pressed=true]{background:#25403a;border-color:var(--mint)}
+.jumps{margin-top:10px}
+</style>
+<header><a class="brand" href="./">QUINTRA</a><a style="margin-left:auto;font-size:14px" href="./#shadow_reaper@84.50@latest">Full track ↗</a></header>
+<main>
+<section>
+<img class="cover" src="art/shadow_keep.png" alt="">
+<div id="detail">GBC · 1:26.5 · Before &amp; after</div>
+<h1>Shadow Reaper</h1>
+<p>Listen for the squeak at <strong>0:02</strong>. The same passage repeats with one harmony note changed. Listen again at <strong>0:06.5</strong>.</p>
+<div class="row"><h2>Full mix</h2><a href="audio/shadow-reaper/mix.mp3">Open MP3 ↗</a></div>
+<audio controls preload="metadata" aria-label="Full mix before and after" src="audio/shadow-reaper/mix.mp3"></audio>
+<div class="row jumps"><button>▶︎ Current GBC</button><button>▶︎ Preview</button></div>
+</section>
+<section>
+<div class="row"><h2>Preview in context</h2><a href="audio/shadow-reaper/preview.mp3">Open MP3 ↗</a></div>
+<p>1:21–1:31 · The harmony stays on E while the lead holds G♯. The lead moves to G on its original beat.</p>
+<audio controls preload="metadata" aria-label="Ten-second preview" src="audio/shadow-reaper/preview.mp3"></audio>
+</section>
+<section>
+<div class="row"><h2>Pulse channels only</h2><a href="audio/shadow-reaper/pulses.mp3">Open MP3 ↗</a></div>
+<p>Hear just the lead and harmony, first the current version and then the preview.</p>
+<audio controls preload="metadata" aria-label="Pulse channels before and after" src="audio/shadow-reaper/pulses.mp3"></audio>
+<div class="row jumps"><button>▶︎ Current GBC</button><button>▶︎ Preview</button></div>
+</section>
+<section>
+<div class="row"><h2>Low HP</h2><a href="audio/shadow-reaper/low-hp.mp3">Open MP3 ↗</a></div>
+<p>The same comparison at the faster battle tempo.</p>
+<audio controls preload="metadata" aria-label="Low HP before and after" src="audio/shadow-reaper/low-hp.mp3"></audio>
+<div class="row jumps"><button>▶︎ Current GBC</button><button>▶︎ Preview</button></div>
+</section>
+</main>
+<script>
+const recordings = [...document.querySelectorAll('audio')]
+for (const clip of recordings) {
+  const buttons = clip.parentElement.querySelectorAll('button')
+  const highlight = () => buttons.forEach((button, i) => {
+    const start = i * 4.5
+    button.setAttribute('aria-pressed', String(!clip.paused && clip.currentTime >= start && clip.currentTime < start + 4))
+  })
+  clip.addEventListener('play', () => {
+    for (const other of recordings) if (other !== clip) other.pause()
+    highlight()
+  })
+  for (const event of ['timeupdate','pause','seeked']) clip.addEventListener(event, highlight)
+  buttons.forEach((button, i) => button.onclick = () => {
+    clip.currentTime = i * 4.5
+    clip.play().catch(() => { if (clip.error) location.href = clip.src })
+  })
+}
+</script>
+</html>
