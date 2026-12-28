@@ -3,7 +3,7 @@ const $ = id => document.getElementById(id)
 const audio = document.querySelector('audio')
 const canvas = document.querySelector('canvas')
 const clock = t => Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')
-const names = {latest:'GBC',suno:'Suno',warm:'Warm',low:'Low HP',warm_low:'Warm HP',prior:'Prior',prior_low:'Prior HP'}
+const names = {latest:'GBC',suno:'Suno',warm:'Warm',low:'Low HP',warm_low:'Warm HP',prior:'Prior',prior_low:'Prior HP',earlier:'v5',earlier_low:'v5 HP'}
 const pad = i => String(i).padStart(2,'0')
 let library,clips,album,track,version,pending,repeat=false,passage=null,category='All',queue=[],seq=0
 const playlists={all:'Full tracks',ab:'Boss A/B',arp:'Arpeggio Highlights',hook:'Catchy Tunes',review:'Gap Review',stage:'Original Stage Melodies'}
@@ -67,6 +67,7 @@ function showList(){
 function subtitle(x){
   if(x.parent)return (x.label||playlists[x.group])+' · '+clock(x.start)
   if(x.id==='hexa_dragmar')return 'The Last Testament · Take 2'
+  if(x.id==='briar_crown'&&(x!==track||version==='latest'||version==='low'))return 'Fuller mids · Boss 02'
   if(x.id==='mire_sovereign')return 'New arrangement · Boss 05'
   if(x.group==='Bosses')return 'Boss '+pad(library.indexOf(x)+1)+' · '+x.art.replaceAll('_',' ').replace(/\b\w/g,c=>c.toUpperCase())
   return {Stages:'Stage',World:'World & cues',Minibosses:'Miniboss'}[x.group]
@@ -157,9 +158,9 @@ function icon(){
   $('play').querySelector('path').setAttribute('d',audio.paused?'M6 3l15 9-15 9z':'M5 4h5v16H5zM14 4h5v16h-5z')
 }
 async function init(){
-  library=await (await fetch('album.json?v=14')).json()
+  library=await (await fetch('album.json?v=14b')).json()
   album=library
-  clips=await (await fetch('highlights.json?v=14')).json()
+  clips=await (await fetch('highlights.json?v=14b')).json()
   for(const [key,label] of Object.entries(playlists)){
     const b=button(label,()=>{
       if(key==='all'){
