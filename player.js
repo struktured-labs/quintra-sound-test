@@ -3,10 +3,10 @@ const $ = id => document.getElementById(id)
 const audio = document.querySelector('audio')
 const canvas = document.querySelector('canvas')
 const clock = t => Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')
-const names = {latest:'GBC',suno:'Suno',warm:'Warm',low:'Low HP',warm_low:'Warm HP',prior:'Prior',prior_low:'Prior HP',earlier:'v5',earlier_low:'v5 HP'}
+const names = {latest:'GBC',suno:'Suno',warm:'Warm',low:'Low HP',warm_low:'Warm HP',prior:'Prior',prior_low:'Prior HP',archive:'Older',archive_low:'Older HP',earlier:'v5',earlier_low:'v5 HP'}
 const pad = i => String(i).padStart(2,'0')
 let library,clips,album,track,version,pending,repeat=false,passage=null,category='All',queue=[],seq=0
-const playlists={all:'Full tracks',ab:'Boss A/B',arp:'Arpeggio Highlights',hook:'Catchy Tunes',review:'Gap Review',stage:'Original Stage Melodies'}
+const playlists={all:'Full tracks',attack:'Attack A/B',ab:'Boss A/B',arp:'Arpeggio Highlights',hook:'Catchy Tunes',review:'Gap Review',stage:'Original Stage Melodies'}
 function collection(key){
   album=key==='all'?library:clips.filter(x=>x.group===key)
   category='All'
@@ -15,7 +15,7 @@ function collection(key){
   for(const item of $('filters').children)pressed(item,item.textContent==='All')
   for(const item of $('collections').children)pressed(item,item.dataset.key===key)
   $('about').hidden=key==='all'
-  $('about').textContent=key==='ab'?'Ten boss passages · GBC plays the new mix. Prior plays the previous mix. Switch at any point to compare the same moment.':key==='review'?'Compare the drums and melody with Suno. Open Listening notes for each passage.':
+  $('about').textContent=key==='attack'?'Eleven lead passages · GBC plays the smoother attacks. Switch to Prior to compare at the same point.':key==='ab'?'Ten boss passages · Older plays the arrangement from before the last two updates.':key==='review'?'Compare the drums and melody with Suno. Open Listening notes for each passage.':
     'Short excerpts · '+clock(album.reduce((t,x)=>t+x.versions.latest.sec,0))+' · Plays in order'
   showList()
 }
@@ -98,7 +98,7 @@ function select(x,v,t,play,keep=false){
   const source=revision ? url+'?v='+revision : url
   pending=Math.min(Math.max(0,t),sec-.05)
   setLoop(repeat,keep?passage:null)
-  if(!keep)$('notes').open=['ab','review'].includes(x.group)
+  if(!keep)$('notes').open=['attack','ab','review'].includes(x.group)
   if('mediaSession' in navigator&&window.MediaMetadata){
     navigator.mediaSession.metadata=new MediaMetadata({title:x.name,artist:'Quintra · '+names[version],album:'Quintra',artwork:[{src:'art/'+x.art+'.png'}]})
     navigator.mediaSession.setActionHandler('previoustrack',()=>advance(-1))
@@ -149,7 +149,7 @@ function advance(dir){
 function route(){
   const [id,t,v]=location.hash.slice(1).split('@')
   const clip=clips.find(x=>x.id===id)
-  const key=clip?.group||(['ab','arp','hook','review','stage'].includes(id)?id:'all')
+  const key=clip?.group||(['attack','ab','arp','hook','review','stage'].includes(id)?id:'all')
   collection(key)
   select(clip||album.find(x=>x.id===id)||album[key==='all'?4:0],v==='source'?'suno':v==='previous'?'warm':v,Number(t)||0,false)
 }
@@ -158,9 +158,9 @@ function icon(){
   $('play').querySelector('path').setAttribute('d',audio.paused?'M6 3l15 9-15 9z':'M5 4h5v16H5zM14 4h5v16h-5z')
 }
 async function init(){
-  library=await (await fetch('album.json?v=14b')).json()
+  library=await (await fetch('album.json?v=15')).json()
   album=library
-  clips=await (await fetch('highlights.json?v=14b')).json()
+  clips=await (await fetch('highlights.json?v=15')).json()
   for(const [key,label] of Object.entries(playlists)){
     const b=button(label,()=>{
       if(key==='all'){
