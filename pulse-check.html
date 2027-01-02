@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0d1016">
+<title>Pulse check • Quintra</title>
+<link rel="stylesheet" href="player.css?v=14">
+<style>
+header,main{width:min(620px,92%)}
+main{display:block;padding:18px 0 40px}
+section{background:#191e28;border:1px solid #373f4b;border-radius:16px;padding:18px;margin-bottom:14px;overflow:hidden}
+.cover{display:block;width:calc(100% + 36px);height:clamp(98px,17vh,160px);object-fit:cover;image-rendering:pixelated;margin:-18px -18px 16px}
+h2{font-size:20px}
+a,strong{color:var(--mint)}
+p{margin:8px 0 12px;color:#d2d9e8;font-size:15px;line-height:1.5}
+audio{display:block;width:100%;margin-top:10px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.row a{font:600 13px var(--mono);padding:6px 0}
+button{padding:12px 7px;border:1px solid #40565b;background:#202d36;border-radius:8px;font-size:14px;font-weight:650;flex:1}
+button[aria-pressed=true]{background:#25403a;border-color:var(--mint)}
+.jumps{margin-top:10px}
+section{scroll-margin-top:80px}h1{margin:6px 0 0}.track{font:600 12px var(--mono);letter-spacing:.07em;color:var(--mint)}
+</style>
+<header><a class="brand" href="./">QUINTRA</a><a style="margin-left:auto;font-size:14px" href="./">Soundtrack ↗</a></header>
+<main>
+<h1>Pulse check</h1>
+<p>Each clip plays the current GBC version for four seconds, pauses for half a second, then repeats with one change. Both halves use the same gain. Try the mix first, then the lead alone.</p>
+<section id="shadow-mix">
+<img class="cover" src="art/shadow_keep.png" alt="">
+<div class="track">GBC · <a href="./#shadow_reaper@84.50@latest">Shadow Reaper ↗</a></div>
+<h2>Shadow Reaper</h2>
+<p>Listen at <strong>0:01.9</strong> and <strong>0:06.4</strong>. At 1:26.4 the lead briefly changes tone. The second pass keeps the same pulse width through the attack. The harmony stays in place.</p>
+<div class="row"><h2>Full mix</h2><a href="audio/pulse-check/shadow-mix.mp3">Open MP3 ↗</a></div>
+<audio controls preload="metadata" aria-label="Shadow Reaper Full mix before and after" src="audio/pulse-check/shadow-mix.mp3"></audio>
+<div class="row jumps"><button>▶︎ Current GBC</button><button>▶︎ Steady start</button></div>
+</section>
+<section id="shadow-split">
+<div class="track">Shadow Reaper</div>
+<div class="row"><h2>Lead only</h2><a href="audio/pulse-check/shadow-split.mp3">Open MP3 ↗</a></div>
+<audio controls preload="metadata" aria-label="Shadow Reaper Lead only before and after" src="audio/pulse-check/shadow-split.mp3"></audio>
+<div class="row jumps"><button>▶︎ Current GBC</button><button>▶︎ Steady start</button></div>
+</section>
+<section id="crystal-mix">
+<img class="cover" src="art/crystal_caverns.png" alt="">
+<div class="track">GBC · <a href="./#crystal_colossus@104.45@latest">Crystal Colossus ↗</a></div>
+<h2>Crystal Colossus</h2>
+<p>Listen to the four high notes starting at <strong>1:44.6</strong> in the song. In the second pass each note fades as it rings out.</p>
+<div class="row"><h2>Full mix</h2><a href="audio/pulse-check/crystal-mix.mp3">Open MP3 ↗</a></div>
+<audio controls preload="metadata" aria-label="Crystal Colossus Full mix before and after" src="audio/pulse-check/crystal-mix.mp3"></audio>
+<div class="row jumps"><button>▶︎ Current GBC</button><button>▶︎ Fading lead</button></div>
+</section>
+<section id="crystal-split">
+<div class="track">Crystal Colossus</div>
+<div class="row"><h2>Lead only</h2><a href="audio/pulse-check/crystal-split.mp3">Open MP3 ↗</a></div>
+<audio controls preload="metadata" aria-label="Crystal Colossus Lead only before and after" src="audio/pulse-check/crystal-split.mp3"></audio>
+<div class="row jumps"><button>▶︎ Current GBC</button><button>▶︎ Fading lead</button></div>
+</section>
+</main>
+<script>
+const recordings = [...document.querySelectorAll('audio')]
+for (const clip of recordings) {
+  const buttons = clip.parentElement.querySelectorAll('button')
+  const highlight = () => buttons.forEach((button, i) => {
+    const start = i * 4.5
+    button.setAttribute('aria-pressed', String(!clip.paused && clip.currentTime >= start && clip.currentTime < start + 4))
+  })
+  clip.addEventListener('play', () => {
+    for (const other of recordings) if (other !== clip) other.pause()
+    highlight()
+  })
+  for (const event of ['timeupdate','pause','seeked']) clip.addEventListener(event, highlight)
+  buttons.forEach((button, i) => button.onclick = () => {
+    clip.currentTime = i * 4.5
+    clip.play().catch(() => { if (clip.error) location.href = clip.src })
+  })
+}
+</script>
+</html>
