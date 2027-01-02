@@ -3,7 +3,7 @@ const $ = id => document.getElementById(id)
 const audio = document.querySelector('audio')
 const canvas = document.querySelector('canvas')
 const clock = t => Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')
-const names = {latest:'GBC',suno:'Suno',warm:'Warm',low:'Low HP',warm_low:'Warm HP',prior:'Prior',prior_low:'Prior HP',archive:'Older',archive_low:'Older HP',earlier:'v5',earlier_low:'v5 HP'}
+const names = {latest:'GBC',suno:'Suno',heart:'Low HP',warm:'Warm',low:'Fast',warm_low:'Warm fast',prior:'Prior',prior_low:'Prior fast',archive:'Older',archive_low:'Older fast',earlier:'v5',earlier_low:'v5 fast'}
 const pad = i => String(i).padStart(2,'0')
 let library,clips,album,track,version,pending,repeat=false,passage=null,category='All',queue=[],seq=0
 const playlists={all:'Full tracks',attack:'Attack A/B',ab:'Boss A/B',arp:'Arpeggio Highlights',hook:'Catchy Tunes',review:'Gap Review',stage:'Original Stage Melodies'}
@@ -15,7 +15,7 @@ function collection(key){
   for(const item of $('filters').children)pressed(item,item.textContent==='All')
   for(const item of $('collections').children)pressed(item,item.dataset.key===key)
   $('about').hidden=key==='all'
-  $('about').textContent=key==='attack'?'Eleven lead passages · GBC plays the smoother attacks. Switch to Prior to compare at the same point.':key==='ab'?'Ten boss passages · Older plays the arrangement from before the last two updates.':key==='review'?'Compare the drums and melody with Suno. Open Listening notes for each passage.':
+  $('about').textContent=key==='attack'?'Eleven lead passages · GBC plays the smoother attacks. Prior plays the previous mix. Low HP adds the heartbeat. Fast plays the earlier battle tempo.':key==='ab'?'Ten boss passages · Older plays the arrangement from before the last two updates.':key==='review'?'Compare the drums and melody with Suno. Open Listening notes for each passage.':
     'Short excerpts · '+clock(album.reduce((t,x)=>t+x.versions.latest.sec,0))+' · Plays in order'
   showList()
 }
@@ -67,7 +67,7 @@ function showList(){
 function subtitle(x){
   if(x.parent)return (x.label||playlists[x.group])+' · '+clock(x.start)
   if(x.id==='hexa_dragmar')return 'The Last Testament · Take 2'
-  if(x.id==='briar_crown'&&(x!==track||version==='latest'||version==='low'))return 'Fuller mids · Boss 02'
+  if(x.id==='briar_crown'&&(x!==track||version==='latest'||version==='low'||version==='heart'))return 'Fuller mids · Boss 02'
   if(x.id==='mire_sovereign')return 'New arrangement · Boss 05'
   if(x.group==='Bosses')return 'Boss '+pad(library.indexOf(x)+1)+' · '+x.art.replaceAll('_',' ').replace(/\b\w/g,c=>c.toUpperCase())
   return {Stages:'Stage',World:'World & cues',Minibosses:'Miniboss'}[x.group]
@@ -158,9 +158,9 @@ function icon(){
   $('play').querySelector('path').setAttribute('d',audio.paused?'M6 3l15 9-15 9z':'M5 4h5v16H5zM14 4h5v16h-5z')
 }
 async function init(){
-  library=await (await fetch('album.json?v=15')).json()
+  library=await (await fetch('album.json?v=15b')).json()
   album=library
-  clips=await (await fetch('highlights.json?v=15')).json()
+  clips=await (await fetch('highlights.json?v=15b')).json()
   for(const [key,label] of Object.entries(playlists)){
     const b=button(label,()=>{
       if(key==='all'){
